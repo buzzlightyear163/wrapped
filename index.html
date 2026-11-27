@@ -575,6 +575,7 @@ const CONFIG = {
   buy: "",           // optional buy link. Empty = LaunchLab page for the CA
   x: "",             // X profile link
   domain: "",        // shown on the cards and in share text, e.g. "wrapped.fun"
+  rpc: "https://solana-rpc.publicnode.com",   // public Solana RPC for quick mode (works from browsers)
   platformId: "",
   feed: "all",
   fees: [ { label: "Buys back $TOKEN", pct: 50 }, { label: "Keeps the data running", pct: 30 }, { label: "Treasury", pct: 20 } ]
@@ -1027,11 +1028,11 @@ async function readYear(addr, onPage){
   }
   return { txs: all, partial, src: mode };
 }
-/* quick mode: without the Helius key, read the latest 150 transactions straight from Solana's public RPC */
+/* quick mode: without the Helius key, read the latest 1,000 transactions straight from a public Solana RPC */
 async function quick(addr, onPage, id){
   const sigs = await L.rpc("getSignaturesForAddress", [addr, { limit: 1000 }]);
   const inYear = (sigs || []).filter(s => s.blockTime >= T0 && s.blockTime < T1);
-  const pick = inYear.slice(0, 150), out = []; let i = 0;
+  const pick = inYear.slice(0, 1000), out = []; let i = 0;
   const worker = async () => {
     while (i < pick.length){
       if (id !== run) return;
@@ -1043,7 +1044,7 @@ async function quick(addr, onPage, id){
       onPage(out, "quick", pick.length);
     }
   };
-  await Promise.all([worker(), worker(), worker()]);
+  await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
   if (id !== run) throw new Error("cancelled");
   return { txs: out, partial: inYear.length > pick.length || sigs.length >= 1000, src: "quick" };
 }
@@ -1105,6 +1106,17 @@ function compute(addr, txs){
   return Y;
 }
 
+/* names and prices DexScreener doesn't have (fresh LaunchLab and pump.fun coins), from GeckoTerminal */
+const GTP = {};
+async function gtMulti(mints){
+  for (let i = 0; i < mints.length; i += 30){
+    try {
+      const j = await L.fetchVia(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/${mints.slice(i, i + 30).join(",")}`);
+      ((j && j.data) || []).forEach(t => { const a = t.attributes || {}; if (a.address) GTP[a.address] = { sym: L.clean(a.symbol || ""), price: +a.price_usd || 0 }; });
+    } catch (e){}
+    await sleep(2100);
+  }
+}
 async function solPrice(){
   try { const j = await L.fetchVia("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd"); if (j && j.solana && j.solana.usd) return +j.solana.usd; } catch (e){}
   await L.loadPrices([]); return L.solUsd || 70.9;
@@ -1159,8 +1171,12 @@ async function build(addr, h, step){
   const want = new Set([...byReal.slice(0, 5), ...byReal.slice(-5), ...open, ...Y.pos.slice().sort((a, b) => b.boughtSol - a.boughtSol).slice(0, 5)].map(p => p.mint));
   if (holds[0]) want.add(holds[0].p.mint);
   await L.loadPrices([...want]);
-  const symOf = m => { const i = L.info(m); return (i && i.sym) || L.short(m); };
-  const nowSol = m => { const i = L.info(m); return i && i.priceUsd ? i.priceUsd / Y.sol : 0; };
+  step("Looking up your coins…");
+  const show = [...byReal.slice(0, 5), ...byReal.slice(-5), ...Y.pos.slice().sort((a, b) => b.boughtSol - a.boughtSol).slice(0, 5)].map(p => p.mint);
+  if (holds[0]) show.push(holds[0].p.mint);
+  await gtMulti([...new Set([...show, ...open.slice(0, 60).map(p => p.mint)])].filter(m => !L.info(m)).slice(0, 90));
+  const symOf = m => { const i = L.info(m); return (i && i.sym) || (GTP[m] && GTP[m].sym) || L.short(m); };
+  const nowSol = m => { const i = L.info(m); const u = i && i.priceUsd ? i.priceUsd : GTP[m] && GTP[m].price; return u ? u / Y.sol : 0; };
   const pick = p => p && { sym: symOf(p.mint), in: p.inn, out: p.out, held: durText(Math.max(1, (p.lastSell || p.last) - p.first)) };
   Y.best = byReal.length ? pick(byReal[0]) : null;
   Y.worst = byReal.length && byReal[byReal.length - 1].realized < 0 ? pick(byReal[byReal.length - 1]) : null;
@@ -1187,7 +1203,7 @@ async function build(addr, h, step){
 /* ---------- the wallet box ---------- */
 function progress(rows, src, total){
   const nowS = Date.now() / 1000, oldest = rows.length ? rows.reduce((a, r) => Math.min(a, r.t || nowS), nowS) : nowS;
-  const frac = src === "quick" ? rows.length / (total || 150) : (nowS - oldest) / (nowS - T0);
+  const frac = src === "quick" ? rows.length / (total || 1000) : (nowS - oldest) / (nowS - T0);
   $("pg-bar").style.width = Math.max(2, Math.min(98, frac * 100)).toFixed(1) + "%";
   put("pg-t", `${fmt(rows.length)} transactions read`);
   put("pg-n", src === "quick" ? "Quick mode: your latest transactions, read from Solana’s public RPC." : rows.length ? `Back to ${day(oldest)} · reading towards 1 January` : "Your 2026, from 1 January to today.");

@@ -282,7 +282,7 @@ button.chip:hover{border-color:var(--line-2);color:var(--ink)}
     <p>A transaction where the wallet spends SOL and receives one token is a buy. One where it sends a token away and gets SOL back is a sell. Everything else (transfers, airdrops, staking, failed transactions) is not counted as a trade, but failed transactions still count towards the fees you paid.</p>
     <p><b>Realized PnL is counted in SOL</b>, in and out of every swap, so no historical prices are needed. For each coin, WRAPPED tracks what you paid on average and what you got when you sold. Only the part you actually sold counts. Fees are already inside these numbers, because they come out of the same SOL. Dollar values use today’s SOL price.</p>
     <p>Coins you bought before 2026 and sold this year have no buy price inside the year, so their sells are left out of PnL. Busy wallets with more than about 30,000 transactions in the year are read from the newest backwards, and the site tells you if the oldest part was cut off.</p>
-    <p>Without the data key the site falls back to <b>quick mode</b>: it reads your latest 150 transactions from Solana’s public RPC, and says so on the page.</p>
+    <p>Without the data key the site falls back to <b>quick mode</b>: it reads your latest 1,000 transactions of the year from a public Solana RPC, and says so on the page.</p>
 
     <h2 id="cards">What each card means</h2>
     <ul>
@@ -322,6 +322,7 @@ button.chip:hover{border-color:var(--line-2);color:var(--ink)}
   buy: "",           // optional buy link. Empty = LaunchLab page for the CA
   x: "",             // X profile link
   domain: "",        // shown on the cards and in share text, e.g. "wrapped.fun"
+  rpc: "https://solana-rpc.publicnode.com",   // public Solana RPC for quick mode (works from browsers)
   platformId: "",
   feed: "all",
   fees: [ { label: "Buys back $TOKEN", pct: 50 }, { label: "Keeps the data running", pct: 30 }, { label: "Treasury", pct: 20 } ]

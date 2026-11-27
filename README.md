@@ -9,7 +9,7 @@ WRAPPED: klistra in en publik Solana-adress och få ditt 2026 i trencherna som t
 ## Vad som är riktigt / larp
 Riktigt (fungerar live):
 - Läser walletens hela 2026 via Helius (getTransactionsForAddress, 1 000 per anrop; faller tillbaka på Enhanced Transactions om planen saknar den). Upp till ca 30 000 transaktioner per wallet, sedan märks det "cut off".
-- Utan Helius-nyckel: quick mode, de senaste 150 transaktionerna via Solanas publika RPC, märkt på sajten.
+- Utan Helius-nyckel: quick mode, de senaste 1 000 transaktionerna via en publik Solana-RPC (publicnode), märkt på sajten.
 - Realiserad PnL räknad på SOL in och SOL ut i varje swap (genomsnittskostnad, bara den sålda delen). Inga historiska priser behövs. Dollar via SOL-priset (CoinGecko, reserv DexScreener).
 - Avgifter: plattform (avgiftsöverföringar i trades, sälj uppskattade från köpens avgiftsnivå), terminaler och bottar (samma 29 appar som KEYRING, apps.json), priority- och nätverksavgifter (inkl. misslyckade transaktioner), tips (Jito + Helius Sender).
 - Bästa/sämsta trade, längsta hold, rugs (coins som gett tillbaka 10 % eller mindre), timmen du tradar mest, trader-typ (Sniper < 5 min, Flipper < 1 dag, Holder).
