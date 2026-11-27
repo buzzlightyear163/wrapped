@@ -801,7 +801,7 @@ const Lab = (() => {
 const L = Lab, put = (id, h) => { const e = $(id); if (e) e.innerHTML = h; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const fmt = (v, d = 0) => Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-const solFmt = v => Math.abs(v) >= 100 ? fmt(v, 0) : Math.abs(v) >= 10 ? fmt(v, 1) : fmt(v, 2);
+const solFmt = v => { const a = Math.abs(v); return a >= 100 ? fmt(v, 0) : a >= 10 ? fmt(v, 1) : a >= .1 || a === 0 ? fmt(v, 2) : fmt(v, 3); };
 const sgnSol = v => (v >= 0 ? "+" : "−") + solFmt(Math.abs(v));
 /* the logo mark with fixed colours per card tone, so exported PNGs keep every detail */
 const TONE = { paper: ["#100E0B", "#FAF7F0"], blue: ["#F1ECE2", "#2B36F0"], ink: ["#F1ECE2", "#100E0B"] };
