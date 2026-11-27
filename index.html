@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" data-type="unbounded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WRAPPED · Your year in the trenches.</title>
+<meta name="description" content="Paste a Solana wallet and get your 2026 in the trenches as story cards: trades, best and worst trade, realized PnL, every fee you paid and the rugs you rode. Public address only.">
+<meta name="theme-color" content="#F1ECE2">
+<meta property="og:title" content="WRAPPED · Your year in the trenches.">
+<meta property="og:description" content="Paste a Solana wallet and get your 2026 in the trenches as story cards. Public address only.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/og.png">
+<link rel="icon" href="/fav.png"><link rel="apple-touch-icon" href="/fav.png">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/spline-sans-mono.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"lab-head";src:url("fonts/unbounded.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"lab-body";src:url("fonts/hanken-grotesk.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"lab-mono";src:url("fonts/spline-sans-mono.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>/* labkit · shared style for LaunchLab coin sites. Theme: <html data-theme="ice|frost|polar">. Type: data-type="geist|bricolage|syne" (fonts are written by build.py). */
+:root,[data-theme=ice]{
+  --bg:#060B14;--panel:#0D1626;--panel-2:#0A1322;--line:#16294A;--line-2:#1F3A62;
+  --ink:#EAF3FF;--ink-2:#B3C3DB;--ink-3:#7F93B3;--faint:#4B5F82;
+  --accent:#9FD8FF;--accent-ink:#060B14;--accent-hi:#B8E3FF;--accent-dim:rgba(159,216,255,.14);
+  --data:#9FD8FF;--up:#4FE0A4;--down:#FF6B8B;--top:rgba(6,11,20,.94);
+  color-scheme:dark;
+}
+[data-theme=frost]{
+  --bg:#EAF3FF;--panel:#F7FAFF;--panel-2:#DFEBFA;--line:#C9DCF2;--line-2:#AFCBEE;
+  --ink:#060B14;--ink-2:#2C3F5E;--ink-3:#5A6E8F;--faint:#8EA2C2;
+  --accent:#2A82C8;--accent-ink:#FFFFFF;--accent-hi:#3C91D4;--accent-dim:rgba(42,130,200,.12);
+  --data:#2A82C8;--up:#138A5E;--down:#D9405F;--top:rgba(234,243,255,.94);
+  color-scheme:light;
+}
+[data-theme=polar]{
+  --bg:#05070B;--panel:#0C1017;--panel-2:#090C12;--line:#1A202B;--line-2:#283141;
+  --ink:#F2F5FA;--ink-2:#B7BFCC;--ink-3:#7D8696;--faint:#4A5262;
+  --accent:#F2F5FA;--accent-ink:#05070B;--accent-hi:#FFFFFF;--accent-dim:rgba(242,245,250,.10);
+  --data:#9FD8FF;--up:#4FE0A4;--down:#FF6B8B;--top:rgba(5,7,11,.94);
+  color-scheme:dark;
+}
+:root{--head:"lab-head",ui-sans-serif,system-ui,sans-serif;--sans:"lab-body",ui-sans-serif,system-ui,sans-serif;--mono:"lab-mono",ui-monospace,"SF Mono",Menlo,monospace;--r:10px;--max:1240px;--gut:clamp(16px,3.2vw,32px)}
+[data-type=geist]{--h-w:600;--h-ls:-.04em}
+[data-type=bricolage]{--h-w:700;--h-ls:-.03em}
+[data-type=syne]{--h-w:700;--h-ls:-.025em}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:var(--h-w,600);letter-spacing:var(--h-ls,-.035em);text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:1.5px solid var(--accent);outline-offset:2px}
+section{scroll-margin-top:76px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-3)}
+.up{color:var(--up)}.down{color:var(--down)}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.big-num{font-family:var(--mono);letter-spacing:-.03em;line-height:1}
+
+/* buttons, chips, status */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line-2);background:transparent;font-size:14px;font-weight:500;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+.btn.sm{height:34px;padding:0 12px;font-size:13px}
+.btn.off,.btn[disabled]{opacity:.5;pointer-events:none}
+.btn svg{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);font-family:var(--mono);font-size:11.5px;color:var(--ink-2);white-space:nowrap;max-width:100%}
+.chip .av{width:18px;height:18px;font-size:7.5px}
+.chip.plain{padding:0 9px}
+button.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tag.up{color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,transparent)}
+.tag.down{color:var(--down);border-color:color-mix(in srgb,var(--down) 35%,transparent)}
+.tag.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+.dot.live{color:var(--ink-2)}.dot.live::before{background:var(--up);box-shadow:0 0 0 3px color-mix(in srgb,var(--up) 18%,transparent)}
+.dot.off::before{background:var(--down)}
+.av{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--accent)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.sq{border-radius:8px}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--data);border-radius:4px;min-width:2px}
+.toast{position:absolute;right:0;top:calc(100% + 8px);width:280px;padding:12px 14px;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);font-size:13px;color:var(--ink-2);z-index:60}
+.wallet{position:relative}
+
+/* tabs + search */
+.tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2)}
+.tabs button{height:30px;padding:0 12px;border:0;border-radius:7px;background:transparent;font-size:13.5px;color:var(--ink-3);white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;height:38px;padding:0 6px 0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2)}
+.search:focus-within{border-color:var(--accent)}
+.search>svg{flex:none;width:15px;height:15px;color:var(--ink-3)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:var(--mono);font-size:13px}
+.search input::placeholder{color:var(--ink-3)}
+
+/* data table: set --cols on .tbl */
+.tbl{overflow:hidden}
+.tbl-bar{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tbl-note{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-3);flex-wrap:wrap}
+.thead,.trow{display:grid;grid-template-columns:var(--cols,minmax(0,2fr) repeat(4,minmax(0,1fr)));gap:14px;align-items:center;padding:0 16px}
+.thead{height:36px;border-bottom:1px solid var(--line)}
+.thead span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.thead span.r,.trow .r{text-align:right;justify-content:flex-end}
+.trow{min-height:60px;border-bottom:1px solid var(--line);transition:background .12s}
+.trow:last-child{border-bottom:0}
+.trow.act{cursor:pointer}.trow.act:hover{background:var(--panel-2)}
+.coin{display:flex;align-items:center;gap:11px;min-width:0}
+.coin .nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.coin b{font-weight:500;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coin small{font-family:var(--mono);font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.n small{display:block;font-size:11px;color:var(--ink-3)}
+.prog{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.prog .bar{flex:1;max-width:120px}
+.prog .pc{font-family:var(--mono);font-size:12.5px;min-width:42px;text-align:right}
+.empty{padding:36px 16px;text-align:center;color:var(--ink-2)}
+.empty b{display:block;font-weight:500;color:var(--ink);font-size:16px;margin-bottom:4px}
+.more{display:flex;justify-content:center;padding:12px;border-top:1px solid var(--line)}
+
+/* ranked list */
+.rank{display:flex;flex-direction:column}
+.rk{display:grid;grid-template-columns:28px auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.rk:last-child{border-bottom:0}
+.rk>.i{font-family:var(--mono);font-size:13px;color:var(--ink-3);text-align:right}
+.rk .nm{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.rk .nm b{font-family:var(--mono);font-weight:500;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .nm small{font-size:12px;color:var(--ink-3)}
+.rk .v{font-family:var(--mono);font-size:14px;text-align:right}
+.rk.act{cursor:pointer}.rk.act:hover{background:var(--panel-2)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.stat{padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-family:var(--mono);font-weight:400;font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat small{font-size:12.5px;color:var(--ink-3)}
+
+/* token row: CA + copy + buy */
+.carow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.carow .ca{flex:1;min-width:0;font-family:var(--mono);font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.carow .ca.has{color:var(--ink)}
+
+/* section heads */
+.sec{padding:84px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+.head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.05}
+.head p{margin-top:8px;color:var(--ink-2);max-width:34rem}
+
+/* steps */
+.steps{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.steps>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps .k{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:2px}
+.steps b{font-weight:500}
+.steps p{grid-column:2;font-size:14px;color:var(--ink-2)}
+
+/* receipt / fee split */
+.receipt{padding:6px 0}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px dashed var(--line-2)}
+.rh b{font-weight:500}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 20px;align-items:baseline}
+.rl span{font-size:14px;color:var(--ink-2)}
+.rl em{font-style:normal;font-family:var(--mono);font-size:13.5px;text-align:right;white-space:nowrap}
+.rl small{grid-column:1/-1;font-size:12px;color:var(--ink-3)}
+.rl.tot{border-top:1px dashed var(--line-2);margin-top:6px;padding-top:14px}
+.rl.tot span{color:var(--ink);font-weight:500}
+.rl.tot em{color:var(--accent);font-size:15px}
+.rf{padding:12px 20px 10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
+.split{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 20px 4px}
+.split i{display:block;height:100%}
+
+/* key-value list */
+.specs{padding:6px 0;margin:0}
+.specs>div{display:flex;justify-content:space-between;gap:16px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.specs>div:last-child{border-bottom:0}
+.specs dt{color:var(--ink-2)}
+.specs dd{margin:0;font-family:var(--mono);font-size:13px;text-align:right}
+
+/* check box: paste input + verdict */
+.check{display:flex;gap:10px;padding:8px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
+.check:focus-within{border-color:var(--accent)}
+.check input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0 12px;font-family:var(--mono);font-size:14px}
+.check input::placeholder{color:var(--ink-3)}
+.check .btn{height:48px}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.verdict{padding:20px;display:flex;flex-direction:column;gap:14px}
+.verdict .vt{font-family:var(--head);font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:var(--h-ls)}
+
+/* form */
+.form{padding:22px;display:flex;flex-direction:column;gap:16px}
+.form label{display:flex;flex-direction:column;gap:7px;min-width:0}
+.form .lt{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-2)}
+.form .lt small{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.form input[type=text]{height:44px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);outline:0;font-size:14px}
+.form input.mono{font-family:var(--mono);font-size:13px}
+.form input[type=text]:focus{border-color:var(--accent)}
+.form input::placeholder{color:var(--ink-3)}
+.form .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.err{font-size:13px;color:var(--down)}
+.note{font-size:13px;color:var(--ink-3)}
+
+/* docs grid */
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.dgrid article{padding:20px 22px}
+.dgrid h3{font-size:17px;letter-spacing:-.015em;margin-bottom:8px}
+.dgrid p{font-size:14px;color:var(--ink-2)}
+
+/* footer */
+.brand svg{width:22px;height:22px;flex:none}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;padding:40px 0 28px}
+.foot p{margin-top:12px;font-size:13.5px;color:var(--ink-3);max-width:22rem}
+.foot h4{margin:0 0 12px;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink-2)}
+.foot a:hover{color:var(--ink)}
+.risk{border-top:1px solid var(--line);padding:16px 0 30px;font-size:12.5px;color:var(--ink-3)}
+
+@media (max-width:1000px){
+  .foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot>div:first-child{grid-column:1/-1}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .tbl-bar{padding:10px}
+  .tabs{width:100%;overflow-x:auto}
+  .tabs button{flex:1;padding:0 8px;font-size:13px}
+  .search{min-width:0;width:100%}
+  .thead{display:none}
+  .trow{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 14px}
+  .trow>.hm{display:none}
+  .trow>.full{grid-column:1/-1;justify-content:flex-start}
+  .trow>.full .bar{max-width:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:16px}
+  .stat:nth-child(odd){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .sec{padding-top:64px}
+  .form .two{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+/* WRAPPED theme "paper" + type set "unbounded" (own theme for this project) */
+[data-theme=paper]{
+  --bg:#F1ECE2;--panel:#FAF7F0;--panel-2:#E9E2D4;--line:#D8CEBD;--line-2:#C2B49D;
+  --ink:#100E0B;--ink-2:#3B352C;--ink-3:#6E6556;--faint:#A39886;
+  --accent:#2B36F0;--accent-ink:#FFFFFF;--accent-hi:#4049FF;--accent-dim:rgba(43,54,240,.10);
+  --data:#2B36F0;--up:#0F7A50;--down:#CF2E3E;--top:rgba(241,236,226,.94);
+  color-scheme:light;
+}
+[data-type=unbounded]{--h-w:600;--h-ls:-.035em}
+
+/* layout: feed (from KIN), product on the first screen = the wallet box + the story player */
+.top{position:sticky;top:0;z-index:40;background:var(--top);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:16px;letter-spacing:.08em}
+.brand svg{width:22px;height:22px}
+.links{display:flex;gap:22px;font-size:14px;color:var(--ink-2)}
+.links a:hover{color:var(--ink)}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-r .days{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:48px;align-items:center;padding:44px 0 34px}
+.kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px;font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.kick b{font-weight:500;color:var(--down)}
+.kick .sep{color:var(--faint)}
+.hero h1{font-size:clamp(40px,5.5vw,78px);line-height:.98}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{margin-top:20px;font-size:18px;color:var(--ink-2);max-width:33rem}
+.hero .check{margin-top:28px;max-width:600px;background:var(--panel)}
+.hero .check .btn{padding:0 22px;font-weight:600}
+.safe{display:flex;align-items:flex-start;gap:9px;margin-top:14px;max-width:600px;font-size:13.5px;color:var(--ink-3)}
+.safe svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--ink-2)}
+.safe b{font-weight:500;color:var(--ink-2)}
+.hero .tries{margin-top:18px;max-width:600px;font-size:13.5px;color:var(--ink-3)}
+.hero .tries .chip{height:30px;padding:0 12px;font-size:12.5px;cursor:pointer;background:var(--panel)}
+.hero .tries .dot{margin-left:auto}
+.err-line{margin-top:10px;max-width:600px}
+.pbox{margin-top:14px;max-width:600px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pbox .pt{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-2);flex-wrap:wrap}
+.pbox .pt b{font-weight:500;color:var(--ink)}
+.pbox .pt .btn{margin-left:auto}
+.pbox .bar{height:6px}
+.pbox .note{font-family:var(--mono);font-size:12px}
+
+/* story player */
+.stage{position:relative;width:340px;justify-self:end;margin-right:48px}
+.stage .ghost{position:absolute;inset:0;border-radius:22px;pointer-events:none}
+.stage .g1{transform:translateX(26px) scale(.95);z-index:1}
+.stage .g2{transform:translateX(48px) scale(.9);z-index:0}
+.stage .front{position:relative;z-index:2}
+.tap{position:absolute;top:0;bottom:0;z-index:3;width:35%;border:0;background:transparent;padding:0}
+.tap.l{left:0}.tap.r{right:0;width:65%}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.cap b{font-weight:500;color:var(--ink-2)}
+.cap button{border:0;background:none;padding:0;font:inherit;color:var(--accent)}
+
+/* the card itself: every size is in cqw so the same card renders at any width (and exports at 1080 px) */
+.story{container-type:inline-size;position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--s-bg);color:var(--s-ink)}
+.story.sq{aspect-ratio:1/1}
+.story.x{border-radius:0!important;box-shadow:none!important}
+.t-paper{--s-bg:var(--panel);--s-ink:var(--ink);--s-ink2:var(--ink-3);--s-line:var(--line);--s-dim:var(--line);--s-acc:var(--accent);--s-up:var(--up);--s-down:var(--down);box-shadow:inset 0 0 0 1px var(--line-2)}
+.t-blue{--s-bg:var(--accent);--s-ink:var(--bg);--s-ink2:color-mix(in srgb,var(--bg) 74%,var(--accent));--s-line:color-mix(in srgb,var(--bg) 26%,var(--accent));--s-dim:color-mix(in srgb,var(--bg) 34%,var(--accent));--s-acc:var(--bg);--s-up:var(--bg);--s-down:var(--bg)}
+.t-ink{--s-bg:var(--ink);--s-ink:var(--bg);--s-ink2:color-mix(in srgb,var(--bg) 58%,var(--ink));--s-line:color-mix(in srgb,var(--bg) 16%,var(--ink));--s-dim:color-mix(in srgb,var(--bg) 24%,var(--ink));--s-acc:color-mix(in srgb,var(--accent) 45%,#fff);--s-up:color-mix(in srgb,var(--up) 55%,#fff);--s-down:color-mix(in srgb,var(--down) 60%,#fff)}
+.story>.s{position:absolute;inset:0;display:flex;flex-direction:column;padding:7cqw 7.5cqw 6.5cqw}
+.s-seg{display:flex;gap:1.3cqw;margin-bottom:5.5cqw}
+.s-seg i{flex:1;height:.9cqw;border-radius:1cqw;background:var(--s-line);overflow:hidden;position:relative}
+.s-seg i.done{background:var(--s-ink)}
+.s-seg i.on::after{content:"";position:absolute;inset:0;background:var(--s-ink);transform-origin:left;animation:seg var(--dur,5s) linear forwards}
+@keyframes seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.s-top{display:flex;align-items:center;justify-content:space-between;font-family:var(--head);font-weight:600;font-size:3.7cqw;letter-spacing:.08em}
+.s-top .m{display:flex;align-items:center;gap:2cqw}
+.s-top svg{width:5.4cqw;height:5.4cqw}
+.s-top .y{font-family:var(--mono);font-weight:500;letter-spacing:.02em}
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.s-l{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.s-kick{font-family:var(--mono);font-size:3.3cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--s-ink2);margin-bottom:4cqw}
+.s-big{font-family:var(--head);font-weight:600;font-size:var(--fs,22cqw);line-height:.92;letter-spacing:-.05em;white-space:nowrap}
+.s-big small{font-size:.36em;letter-spacing:-.02em;margin-left:1.6cqw}
+.s-big.up{color:var(--s-up)}.s-big.down{color:var(--s-down)}
+.s-sub{margin-top:4.5cqw;font-size:4.9cqw;line-height:1.3;color:var(--s-ink2);max-width:88%}
+.s-sub b{font-weight:600;color:var(--s-ink)}
+.s-viz{margin-top:8cqw;min-width:0}
+.s-bars{display:flex;align-items:flex-end;gap:1.5cqw;height:28cqw}
+.s-bars.h24{gap:.7cqw}
+.s-bars i{flex:1;background:var(--s-dim);border-radius:.8cqw .8cqw 0 0;min-height:.8cqw}
+.s-bars i.pk{background:var(--s-ink)}
+.s-axis{display:flex;gap:1.5cqw;margin-top:2.2cqw;font-family:var(--mono);font-size:2.7cqw;color:var(--s-ink2)}
+.s-axis span{flex:1;text-align:center}
+.s-axis.sp span{text-align:left}
+.s-note{margin-top:4cqw;font-family:var(--mono);font-size:3.1cqw;color:var(--s-ink2)}
+.s-rows{display:flex;flex-direction:column}
+.s-rows div{display:flex;justify-content:space-between;gap:4cqw;padding:2.7cqw 0;border-top:1px solid var(--s-line);font-size:3.9cqw;color:var(--s-ink2)}
+.s-rows div:last-child{border-bottom:1px solid var(--s-line)}
+.s-rows em{font-style:normal;font-family:var(--mono);color:var(--s-ink);white-space:nowrap}
+.s-coin{display:inline-flex;align-items:center;gap:2cqw;margin-top:5cqw;font-family:var(--mono);font-size:4.2cqw;max-width:100%}
+.s-coin i{font-style:normal;padding:1cqw 2.6cqw;border:1px solid var(--s-line);border-radius:10cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-split{display:flex;gap:.8cqw;height:4.2cqw;margin-bottom:4.5cqw}
+.s-split i{display:block;border-radius:.8cqw;min-width:.8cqw}
+.s-sw{display:inline-block;width:2.4cqw;height:2.4cqw;border-radius:.5cqw;margin-right:2cqw;vertical-align:middle}
+.s-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:1.6cqw}
+.s-dots i{aspect-ratio:1;border-radius:.8cqw;background:var(--s-dim)}
+.s-dots i.on{background:var(--s-ink)}
+.s-line{width:100%;height:30cqw;display:block;overflow:visible}
+.s-type{display:flex;flex-direction:column;gap:3cqw}
+.s-type div{display:grid;grid-template-columns:24cqw minmax(0,1fr) 9cqw;gap:3cqw;align-items:center;font-family:var(--mono);font-size:3.4cqw;color:var(--s-ink2)}
+.s-type span.b{height:3cqw;border-radius:.8cqw;background:var(--s-line);overflow:hidden}
+.s-type span.b i{display:block;height:100%;background:var(--s-dim)}
+.s-type div.me{color:var(--s-ink)}
+.s-type div.me span.b i{background:var(--s-ink)}
+.s-type em{font-style:normal;text-align:right}
+.s-est{display:inline-block;margin-left:1.6cqw;padding:.3cqw 1.6cqw;border:1px solid var(--s-line);border-radius:10cqw;font-size:2.6cqw;letter-spacing:.06em;text-transform:uppercase}
+.s-foot{display:flex;justify-content:space-between;align-items:center;gap:3cqw;padding-top:4cqw;border-top:1px solid var(--s-line);font-family:var(--mono);font-size:3cqw;color:var(--s-ink2)}
+.s-foot b{font-weight:500;color:var(--s-ink)}
+/* square 1:1: text left, chart right */
+.story.sq>.s{padding:6cqw 6.5cqw 5.5cqw}
+.story.sq .s-seg{display:none}
+.story.sq .s-top{font-size:3.1cqw}
+.story.sq .s-top svg{width:4.6cqw;height:4.6cqw}
+.story.sq .s-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7cqw;align-items:center}
+.story.sq .s-viz{margin-top:0}
+.story.sq .s-kick{font-size:2.7cqw;margin-bottom:3cqw}
+.story.sq .s-big{font-size:calc(var(--fs,22cqw) * .5)}
+.story.sq .s-sub{font-size:3.5cqw;margin-top:3cqw;max-width:none}
+.story.sq .s-coin{font-size:3.2cqw;margin-top:3cqw}
+.story.sq .s-note{font-size:2.6cqw;margin-top:3cqw}
+.story.sq .s-bars{height:22cqw;gap:1cqw}
+.story.sq .s-bars.h24{gap:.4cqw}
+.story.sq .s-axis{font-size:2.2cqw;gap:1cqw}
+.story.sq .s-line{height:22cqw}
+.story.sq .s-rows div{font-size:3.1cqw;padding:2cqw 0}
+.story.sq .s-split{height:3cqw;margin-bottom:3cqw}
+.story.sq .s-dots{gap:1.1cqw}
+.story.sq .s-type{gap:2.2cqw}
+.story.sq .s-type div{grid-template-columns:15cqw minmax(0,1fr) 6cqw;font-size:2.7cqw;gap:2cqw}
+.story.sq .s-type span.b{height:2.4cqw}
+.story.sq .s-foot{font-size:2.5cqw;padding-top:3cqw}
+.story.sq .s-est{font-size:2cqw}
+
+/* deck index under the hero */
+.deck{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));overflow:hidden}
+.deck button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:13px 14px;border:0;border-left:1px solid var(--line);background:transparent;font-size:13px;line-height:1.25;color:var(--ink-2);min-height:72px}
+.deck button:first-child{border-left:0}
+.deck button span{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.deck button:hover{background:var(--panel-2)}
+.deck button.on{color:var(--ink)}
+.deck button.on span{color:var(--accent)}
+.deck-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
+
+/* the deck grid */
+.cards-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.deckgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 18px}
+.deckgrid .cell{display:flex;flex-direction:column;gap:10px;min-width:0}
+.deckgrid .story{border-radius:14px;cursor:pointer}
+.deckgrid .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink-2);min-width:0}
+.deckgrid .row b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deckgrid .row b span{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-right:6px;font-weight:400}
+
+/* full-screen story viewer */
+.viewer{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+.viewer .v-card{position:relative;height:min(80vh,calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;max-width:calc(100vw - 32px)}
+.viewer .v-card.sq{aspect-ratio:1/1;height:auto;width:min(80vh,calc(100vw - 32px))}
+.viewer .v-card .story{width:100%}
+.viewer .v-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.viewer .btn{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.viewer .btn:hover{border-color:var(--bg)}
+.viewer .btn.pri{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.viewer .v-x{position:absolute;top:14px;right:14px;z-index:5}
+.viewer .v-n{font-family:var(--mono);font-size:12px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
+
+/* itemized result */
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.rk .v.up{color:var(--up)}.rk .v.down{color:var(--down)}
+.rcard .rh{border-bottom:1px solid var(--line)}
+.yours-specs{margin-top:24px}
+.after{display:grid;gap:12px;margin-top:84px}
+.stat small a{text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:1100px){.links{display:none}}
+@media (max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px}
+  .stage{justify-self:center;margin-right:40px;width:min(320px,74vw)}
+  .deck{display:flex;overflow-x:auto;scrollbar-width:none}
+  .deck button{flex:none;width:132px}
+  .deckgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .two-col{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .nav-r .days{display:none}
+  .hero{padding:26px 0 24px}
+  .kick{margin-bottom:16px;font-size:11.5px}
+  .hero .sub{font-size:15.5px;margin-top:14px}
+  .hero .check{margin-top:20px}
+  .stage{width:min(300px,76vw);margin-right:32px}
+  .stage .g1{transform:translateX(20px) scale(.95)}.stage .g2{transform:translateX(36px) scale(.9)}
+  .deckgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .deckgrid .row .btn{padding:0 10px}
+  .hero .tries .dot{margin-left:0;width:100%}
+}
+@media (max-width:420px){.nav{gap:14px}.nav-r .btn{padding:0 12px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WRAPPED home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="1.5" width="16" height="21" rx="3.5" fill="var(--accent)"/><path d="M7 5h2.6" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round"/><path d="M11.2 5h1.6M14.4 5h2.6" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" opacity=".45"/><rect x="7" y="12.5" width="2.6" height="6.5" rx=".6" fill="var(--bg)"/><rect x="10.7" y="9" width="2.6" height="10" rx=".6" fill="var(--bg)"/><rect x="14.4" y="15" width="2.6" height="4" rx=".6" fill="var(--bg)"/></svg>WRAPPED</a>
+    <nav class="links" aria-label="Main"><a href="#top">Wrap a wallet</a><a href="#cards">The cards</a><a href="#how">How it works</a><a href="#token" data-ticker>$TICKER</a><a data-docs>Docs</a></nav>
+    <div class="nav-r"><span class="days" data-days>— days left in 2026</span><a class="btn sm pri" data-buy href="#token">Buy <span data-ticker>$TICKER</span></a></div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kick"><span>Memecoins in 2026</span><b>−48.4%</b><span class="sep">/</span><span>How did you do?</span></div>
+      <h1>Your year in <em>the trenches.</em></h1>
+      <p class="sub">Paste a Solana wallet and get your 2026 as story cards: every trade, your best and worst call, realized PnL, what the fees really cost and the rugs you rode. Made to be posted.</p>
+      <form class="check" id="wrap-form" novalidate>
+        <input id="addr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a public Solana wallet address" aria-label="Public Solana wallet address">
+        <button class="btn pri" type="submit" id="go">Wrap my 2026</button>
+      </form>
+      <p class="err err-line" id="addr-err" role="alert" hidden></p>
+      <div class="card pbox" id="pbox" hidden>
+        <div class="pt"><span class="dot live">Reading</span><b id="pg-t">Connecting to Solana…</b><button class="btn sm" type="button" id="pg-x">Cancel</button></div>
+        <div class="bar"><i id="pg-bar" style="width:2%"></i></div>
+        <p class="note" id="pg-n">Your 2026, from 1 January to today.</p>
+      </div>
+      <p class="safe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.6 2.8 3.7v4c0 3.1 2.2 5.6 5.2 6.7 3-1.1 5.2-3.6 5.2-6.7v-4z"/><path d="m5.7 8 1.6 1.6 3-3.1" stroke-linecap="round"/></svg><span><b>Public address only.</b> WRAPPED never asks for a seed phrase, a private key or a wallet connection, and nothing is ever signed.</span></p>
+      <div class="tries"><span>No wallet handy?</span><button class="chip plain" type="button" id="play-demo">Play the example wrap</button><span class="dot" data-src>Checking data</span></div>
+    </div>
+
+    <div class="stage" id="stage" aria-label="Story player">
+      <div class="story ghost g2" id="g2"></div>
+      <div class="story ghost g1" id="g1"></div>
+      <div class="front">
+        <div class="story" id="front" role="img" aria-live="polite"></div>
+        <button class="tap l" type="button" id="tap-l" aria-label="Previous card"></button>
+        <button class="tap r" type="button" id="tap-r" aria-label="Next card"></button>
+      </div>
+      <div class="cap"><span id="cap-who"><b>Example wrap</b> · demo data</span><span id="cap-n">1 / 10</span></div>
+    </div>
+  </section>
+
+  <div class="deck-h"><span class="label">Your deck · 10 cards</span><span class="label">Story 9:16 · Square 1:1</span></div>
+  <nav class="card deck" id="deck" aria-label="The cards in your wrap"></nav>
+<!-- @fold -->
+
+  <section class="sec" id="cards">
+    <div class="head">
+      <div><h2 id="cards-h">The deck</h2><p id="cards-p">Ten cards, built from your own on-chain year. This is the example deck. Paste a wallet above to get yours.</p></div>
+      <div class="cards-bar">
+        <div class="tabs" role="tablist" id="fmt"><button type="button" class="on" data-fmt="story">Story 9:16</button><button type="button" data-fmt="square">Square 1:1</button></div>
+        <button class="btn sm" type="button" id="dl-all">Download all</button>
+        <button class="btn sm pri" type="button" id="play-all">Play as story</button>
+      </div>
+    </div>
+    <div class="deckgrid" id="grid"></div>
+  </section>
+
+  <section class="sec" id="yours" hidden>
+    <div class="head">
+      <div><h2>Your 2026, itemized</h2><p id="y-cover">—</p></div>
+      <div class="cards-bar"><button class="btn sm" type="button" id="copy-link">Copy link to this wrap</button><button class="btn sm" type="button" id="again">Wrap another wallet</button></div>
+    </div>
+    <div class="two-col">
+      <div class="card receipt" id="y-fees"></div>
+      <div class="card rcard">
+        <div class="rh"><b>Your coins</b><div class="tabs" id="y-tabs"><button type="button" class="on" data-t="best">Best</button><button type="button" data-t="worst">Worst</button></div></div>
+        <div class="rank" id="y-rank"></div>
+      </div>
+    </div>
+    <dl class="card specs yours-specs" id="y-specs"></dl>
+  </section>
+
+  <div class="after">
+    <section class="card stats" aria-label="Numbers" id="stats"></section>
+    <div class="card carow"><span class="label" data-ticker>$TICKER</span><span class="ca" data-ca></span><button class="btn sm" type="button" data-copy-ca>Copy</button><a class="btn sm pri" data-buy href="#token">Buy</a></div>
+  </div>
+
+  <section class="sec" id="how">
+    <div class="two-col">
+      <div>
+        <div class="head" style="margin-bottom:18px"><div><h2>Three steps. No keys.</h2><p>WRAPPED only reads what is already public on Solana. There is nothing to connect and nothing to sign.</p></div></div>
+        <div class="steps">
+          <div><span class="k">01</span><b>Paste a public address</b><p>Any Solana wallet: yours, a friend’s, a KOL’s. Only the public address, never a key or a seed phrase.</p></div>
+          <div><span class="k">02</span><b>We read your 2026</b><p>Every transaction since 1 January, straight from Solana through Helius. Busy wallets take up to a minute.</p></div>
+          <div><span class="k">03</span><b>Get your deck and post it</b><p>Ten cards that flip like a story. Download them as 9:16 for stories or 1:1 for the timeline.</p></div>
+        </div>
+      </div>
+      <div class="card receipt" id="fees"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="token">
+    <div class="head"><div><h2 data-ticker>$TICKER</h2><p>The coin behind the wraps, on Raydium LaunchLab. Creator fees buy it back and keep the data running through year-end and beyond.</p></div></div>
+    <dl class="card specs" id="token-specs"></dl>
+  </section>
+<!-- /fold -->
+</main>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Your wrap as a story">
+  <button class="btn sm v-x" type="button" id="v-x">Close</button>
+  <div class="v-card" id="v-card-w">
+    <div class="story" id="v-card"></div>
+    <button class="tap l" type="button" id="v-l" aria-label="Previous card"></button>
+    <button class="tap r" type="button" id="v-r" aria-label="Next card"></button>
+  </div>
+  <div class="v-bar"><span class="v-n" id="v-n"></span></div>
+  <div class="v-bar"><button class="btn sm" type="button" id="v-dl">Download</button><button class="btn sm pri" type="button" id="v-sh">Share</button></div>
+</div>
+
+<footer style="margin-top:110px;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="1.5" width="16" height="21" rx="3.5" fill="var(--accent)"/><path d="M7 5h2.6" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round"/><path d="M11.2 5h1.6M14.4 5h2.6" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" opacity=".45"/><rect x="7" y="12.5" width="2.6" height="6.5" rx=".6" fill="var(--bg)"/><rect x="10.7" y="9" width="2.6" height="10" rx=".6" fill="var(--bg)"/><rect x="14.4" y="15" width="2.6" height="4" rx=".6" fill="var(--bg)"/></svg>WRAPPED</a><p>Your 2026 in the trenches, read from public on-chain data. Public address only, always.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#top">Wrap a wallet</a></li><li><a href="#cards">The cards</a></li><li><a href="#how">How it works</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a data-docs>Docs</a></li><li><a data-docs="cards">What each card means</a></li><li><a data-docs="faq">FAQ</a></li></ul></div>
+      <div><h4>Token</h4><ul><li><a data-buy href="#token">Buy <span data-ticker>$TICKER</span></a></li><li><a data-x href="#">X</a></li><li><a data-docs="risks">Risks</a></li></ul></div>
+    </div>
+    <div class="risk">Numbers are read from public Solana transactions and are estimates: they can miss trades routed through unusual programs, and the trader percentile is just for fun. Nothing here is financial advice. Memecoins are highly speculative.</div>
+  </div>
+</footer>
+
+<script>
+/* ===== Fill in at launch ===== */
+const CONFIG = {
+  name: "WRAPPED", ticker: "WRAPPED",
+  ca: "",            // token CA. Empty = "CA posted here and on X at launch"
+  buy: "",           // optional buy link. Empty = LaunchLab page for the CA
+  x: "",             // X profile link
+  domain: "",        // shown on the cards and in share text, e.g. "wrapped.fun"
+  platformId: "",
+  feed: "all",
+  fees: [ { label: "Buys back $TOKEN", pct: 50 }, { label: "Keeps the data running", pct: 30 }, { label: "Treasury", pct: 20 } ]
+};
+</script>
+<script>/* labkit engine · shared by every layout. Reads CONFIG (set in a script above this one). */
+const $ = id => document.getElementById(id);
+const Lab = (() => {
+  const C = Object.assign({ feed: "pad", rpc: "https://api.mainnet-beta.solana.com", docs: "docs.html", fees: [] }, typeof CONFIG !== "undefined" ? CONFIG : {});
+  const isAddr = s => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(String(s || ""));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clean = s => String(s || "").trim().replace(/^\$/, "");
+  const short = s => s && s.length > 12 ? s.slice(0, 4) + "…" + s.slice(-4) : (s || "");
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const CA = isAddr(C.ca) ? C.ca : null;
+  const TICK = "$" + clean(C.ticker || "TOKEN").toUpperCase();
+  const WSOL = "So11111111111111111111111111111111111111112";
+  const RAY = "https://launch-mint-v1.raydium.io";
+  const coinUrl = m => m && m.endsWith("pump") ? `https://pump.fun/coin/${m}` : `https://raydium.io/launchpad/token/?mint=${m}`;
+  const BUY = C.buy || (CA ? coinUrl(CA) : null);
+
+  function num(v, d = 2){
+    if (v == null || !isFinite(v)) return "—";
+    const a = Math.abs(v);
+    if (a >= 1e12) return (v / 1e12).toFixed(2) + "T";
+    if (a >= 1e9) return (v / 1e9).toFixed(2) + "B";
+    if (a >= 1e6) return (v / 1e6).toFixed(2) + "M";
+    if (a >= 1e5) return (v / 1e3).toFixed(0) + "K";
+    if (a >= 1e3) return (v / 1e3).toFixed(1) + "K";
+    if (a >= 1) return v.toFixed(a >= 100 ? 0 : d);
+    if (a === 0) return "0";
+    return Number(v.toPrecision(3)).toString();
+  }
+  const usd = v => v == null || !isFinite(v) ? "—" : "$" + num(v);
+  function pct(v){
+    if (v == null || !isFinite(v)) return "—";
+    if (v === 0) return "0%";
+    if (Math.abs(v) >= 10) return v.toFixed(1) + "%";
+    if (Math.abs(v) >= 1) return v.toFixed(2) + "%";
+    return Number(v.toPrecision(2)) + "%";
+  }
+  function age(ms){
+    const s = Math.max(1, Math.round((Date.now() - ms) / 1000));
+    if (s < 60) return s + "s"; const m = Math.round(s / 60); if (m < 60) return m + "m";
+    const h = Math.round(m / 60); if (h < 48) return h + "h"; return Math.round(h / 24) + "d";
+  }
+  function av(img, sym, cls = ""){
+    const ini = esc(clean(sym).slice(0, 3).toUpperCase() || "?");
+    return `<span class="av ${cls}">${ini}${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
+  }
+
+  /* ---------- network ---------- */
+  async function getJSON(url, opt = {}, ms = 9000){
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    try { const r = await fetch(url, Object.assign({ signal: c.signal }, opt)); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+    finally { clearTimeout(t); }
+  }
+  async function fetchVia(url){
+    try { return await getJSON(url); }
+    catch (e){ if (/^https?:$/.test(location.protocol)) return await getJSON("/api/proxy?u=" + encodeURIComponent(url)); throw e; }
+  }
+  async function rpc(method, params){
+    const j = await getJSON(C.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+    if (j.error) throw new Error(j.error.message); return j.result;
+  }
+
+  /* ---------- prices (DexScreener) ---------- */
+  const P = new Map(); let solUsd = null; const SNAP_SOL = 70.9;
+  async function loadPrices(mints){
+    const want = [...new Set(mints.filter(isAddr))].filter(m => !P.has(m) || Date.now() - P.get(m).at > 60000);
+    try {
+      for (let i = 0; i < want.length; i += 30){
+        const chunk = want.slice(i, i + 30), best = new Map();
+        const j = await fetchVia(`https://api.dexscreener.com/tokens/v1/solana/${chunk.join(",")}`);
+        (Array.isArray(j) ? j : []).forEach(pr => {
+          const liq = (pr.liquidity && pr.liquidity.usd) || 0, m = pr.baseToken && pr.baseToken.address;
+          if (pr.quoteToken && pr.quoteToken.address === WSOL && +pr.priceNative > 0 && liq > 25000) solUsd = +pr.priceUsd / +pr.priceNative;
+          if (!m || !chunk.includes(m)) return;
+          const cur = best.get(m);
+          if (!cur || liq > cur.liq){ const p = +pr.priceUsd || null, fdv = pr.fdv || null; best.set(m, { mint: m, name: String(pr.baseToken.name || "").trim(), sym: clean(pr.baseToken.symbol), img: pr.info && pr.info.imageUrl, priceUsd: p, mcap: pr.marketCap || fdv, liq, ch24: pr.priceChange ? pr.priceChange.h24 : null, supply: fdv && p ? fdv / p : null, at: Date.now() }); }
+        });
+        chunk.forEach(m => P.set(m, best.get(m) || { mint: m, missing: true, at: Date.now() }));
+      }
+      if (!solUsd){ const j = await fetchVia(`https://api.dexscreener.com/tokens/v1/solana/${WSOL}`); let b = 0; (Array.isArray(j) ? j : []).forEach(pr => { const l = (pr.liquidity && pr.liquidity.usd) || 0; if (pr.baseToken.address === WSOL && /USD/.test(pr.quoteToken.symbol) && l > b){ b = l; solUsd = +pr.priceUsd; } }); }
+    } catch (e){ /* keep what we have */ }
+    if (!solUsd) solUsd = SNAP_SOL;
+  }
+  const info = m => { const i = P.get(m); return i && !i.missing ? i : null; };
+
+  /* ---------- LaunchLab coins ----------
+     CONFIG.feed = "pad": coins from your own platform config (platformId). Until it is set, the feed shows
+                          live coins from all of LaunchLab, labelled Preview.
+     CONFIG.feed = "all": always every new LaunchLab coin (buy engines, scanners). Labelled Live. */
+  const SNAP_DATE = "26 Nov 2026";
+  const SNAP = [
+    ["8N4DA1amj5gw3eKwE1Dvt9xarvDnxGPDJ8MPfhCXrank", "Ranko", "RANKO", 3279, 4.77, 2535, 1795699983000],
+    ["76S3Wx8fVX4P39TC9hp9W1qTicKGQtnCtAqbFywxHMiN", "feer", "FEER", 2384, 1.47, 1417, 1795700104000],
+    ["APqUN7DBUAgnXZ23EdUAiKkfN8hh72fWFr69fg5bLend", "Blend", "BLEND", 17805, 1.79, 0, 1794088527000],
+    ["5Fis49VQ4XR2k1PjScGSBPbFrc7H9N7YFcRGz6k5sLUJ", "Good Buoy", "BUOY", 14151, .16, 1115, 1793653978000],
+    ["Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr", "FLOAT", "FLOAT", 2348719, 100, 0, 1793224397000],
+    ["5NRzuqfyd4r7dHHKDpMY9HdGM2BMgSQhcZAbXTcfLoat", "Be Like José", "JOSE", 12736, 100, 0, 1794005330000],
+    ["Hy4iuJwuo9hAUMgMsNpFXANvKSnGmFFqcjBZuiCFpJCP", "Privacy Inu", "PI", 11723, 100, 0, 1794001680000],
+    ["2StNe98imN7M6K341a7a4xvc8eNTvLCde5EugAKfLoat", "Pirate Shop Token", "PIRATE", 11019, 100, 0, 1793718606000],
+    ["3hWkYmr81vZbyVnTPzcSjSNxxZuSmSdrQUohx86Rrxqf", "TAOLF", "TAOLF", 9976, 100, 0, 1794084648000],
+    ["5shzBFRCpn5H8fJcWyCpd1s7avjgY1gMbPBU6nFvukij", "Dog In Vest", "INVEST", 7893, 100, 0, 1794095202000]
+  ].map(([mint, name, sym, mcap, rate, vol, at]) => ({ mint, name, sym, img: null, mcap, rate, grad: rate >= 100, vol, at, snap: true }));
+  let coins = [], mode = "loading", hot = null;
+  const norm = r => {
+    const rate = clamp(Number(r.finishingRate || 0), 0, 100);
+    return { mint: r.mint, name: r.name || r.symbol, sym: clean(r.symbol), img: r.imgUrl, mcap: Number(r.marketCap) || null, rate, grad: rate >= 100, vol: Number(r.volumeU) || 0, at: Number(r.createAt) || Date.now(), quote: r.mintB && clean(r.mintB.symbol), creator: r.creator, desc: r.description, x: r.twitter, web: r.website, pad: r.platformInfo && r.platformInfo.name };
+  };
+  async function page(q){ const j = await fetchVia(`${RAY}/get/list?${q}&mintType=default&includeNsfw=false`); return (j && j.data && j.data.rows) || []; }
+  async function loadCoins(size = 100){
+    const own = C.feed === "pad" && C.platformId;
+    const q = own ? `platformId=${C.platformId}&` : "";
+    try {
+      coins = (await page(`${q}sort=new&size=${size}`)).map(norm).filter(c => c.mint !== CA);
+      try { hot = own ? (await page(`${q}sort=hotToken&size=50`)).map(r => r.mint) : null; } catch (e){ hot = null; }
+      mode = own || C.feed === "all" ? "live" : "preview";
+    } catch (e){
+      if (!coins.length || coins[0].snap){ coins = SNAP.slice(); mode = "snap"; }
+    }
+    return coins;
+  }
+  function sortCoins(list, tab){
+    list = list.slice();
+    if (tab === "new") return list.sort((a, b) => b.at - a.at);
+    if (tab === "graduating") return list.filter(c => !c.grad).sort((a, b) => b.rate - a.rate);
+    if (tab === "graduated") return list.filter(c => c.grad).sort((a, b) => (b.mcap || 0) - (a.mcap || 0));
+    if (hot){ const r = new Map(hot.map((m, i) => [m, i])); return list.sort((a, b) => (r.has(a.mint) ? r.get(a.mint) : 1e6) - (r.has(b.mint) ? r.get(b.mint) : 1e6) || b.vol - a.vol); }
+    return list.sort((a, b) => (b.vol - a.vol) || ((b.mcap || 0) - (a.mcap || 0)));
+  }
+  const COIN_COLS = "minmax(0,2.2fr) minmax(0,.9fr) minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.6fr)";
+  const COIN_HEAD = `<span>Coin</span><span class="r">Mcap</span><span class="r">To graduation</span><span class="r">Volume</span><span class="r">Age</span>`;
+  function prog(c){
+    return c.grad ? `<div class="prog r full"><span class="tag">Graduated</span></div>`
+      : `<div class="prog r full"><div class="bar"><i style="width:${Math.max(c.rate, 1.5).toFixed(1)}%"></i></div><span class="pc">${c.rate < 10 ? c.rate.toFixed(1) : Math.round(c.rate)}%</span></div>`;
+  }
+  function coinRow(c){
+    return `<div class="trow act" tabindex="0" data-href="${esc(coinUrl(c.mint))}"><div class="coin">${av(c.img, c.sym)}<div class="nm"><b>${esc(c.name)}</b><small>$${esc(c.sym.toUpperCase())}</small></div></div><div class="n r">${usd(c.mcap)}</div>${prog(c)}<div class="n r hm">${c.vol ? usd(c.vol) : "—"}</div><div class="n r hm muted">${age(c.at)}</div></div>`;
+  }
+  function modeText(){
+    const T = { live: "Live", preview: "Preview", snap: "Snapshot", error: "Offline", loading: "Loading" }[mode];
+    const note = mode === "preview" ? `Preview: live coins from all of LaunchLab. Coins launched on ${esc(C.name || "the pad")} replace these when it opens.`
+      : mode === "snap" ? `Can’t reach Raydium right now. Showing a ${SNAP_DATE} snapshot. Retrying every 30 seconds.`
+      : mode === "loading" ? "Loading coins from Raydium LaunchLab…" : "";
+    return { label: T, note };
+  }
+  function setDots(){
+    const t = modeText();
+    document.querySelectorAll("[data-dot]").forEach(el => { el.className = "dot" + (mode === "live" ? " live" : mode === "snap" || mode === "error" ? " off" : ""); el.textContent = t.label; });
+    document.querySelectorAll("[data-mode-note]").forEach(el => { el.hidden = !t.note; const s = el.querySelector("span"); (s || el).innerHTML = t.note; });
+  }
+
+  /* ---------- wallet ---------- */
+  let wallet = null; const onW = [];
+  const provider = () => (window.phantom && window.phantom.solana) || (window.backpack && window.backpack.solana) || window.solflare || window.solana || null;
+  function toast(btn, msg){
+    const host = btn.closest(".wallet") || btn.parentElement; let t = host.querySelector(".toast");
+    if (!t){ t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); host.appendChild(t); }
+    t.innerHTML = msg; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 5000);
+  }
+  function paintWallet(){ document.querySelectorAll("[data-wallet]").forEach(b => { const l = b.querySelector("span") || b; l.textContent = wallet ? short(wallet) : (b.dataset.wallet || "Connect wallet"); b.classList.toggle("pri", !!wallet); }); onW.forEach(f => f(wallet)); }
+  async function connect(btn){
+    const p = provider();
+    if (!p){ toast(btn, "No Solana wallet found in this browser. Install <b>Phantom</b>, <b>Solflare</b> or <b>Backpack</b>, then reload."); return; }
+    try { const r = await p.connect(); const pk = (r && r.publicKey) || p.publicKey; if (!pk) throw 0; wallet = pk.toString(); paintWallet(); }
+    catch (e){ toast(btn, "Connection was cancelled."); }
+  }
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-wallet]");
+    if (b){ if (wallet){ try { const p = provider(); p && p.disconnect && await p.disconnect(); } catch (x){} wallet = null; paintWallet(); toast(b, "Disconnected."); } else connect(b); return; }
+    if (!e.target.closest(".wallet")) document.querySelectorAll(".toast").forEach(t => t.hidden = true);
+    const r = e.target.closest("[data-href]");
+    if (r && !e.target.closest("a,button")){ const a = document.createElement("a"); a.href = r.dataset.href; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
+  });
+  document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-href]")){ e.preventDefault(); e.target.click(); } });
+
+  /* ---------- wiring: CA, buy, X, docs ---------- */
+  function copy(text, btn){
+    const o = btn.dataset.l || (btn.dataset.l = btn.textContent);
+    const done = t => { btn.textContent = t; setTimeout(() => btn.textContent = o, 1500); };
+    try { navigator.clipboard.writeText(text).then(() => done("Copied"), () => done("Copy failed")); } catch (e){ done("Copy failed"); }
+  }
+  function wire(){
+    document.querySelectorAll("[data-ca]").forEach(el => { if (CA){ el.textContent = el.dataset.ca === "short" ? short(CA) : CA; el.classList.add("has"); } else el.textContent = el.dataset.empty || "CA posted here and on X at launch"; });
+    document.querySelectorAll("[data-copy-ca]").forEach(b => { if (!CA){ b.hidden = true; return; } b.addEventListener("click", e => { e.preventDefault(); copy(CA, b.querySelector("em") || b); }); });
+    document.querySelectorAll("[data-buy]").forEach(a => { if (BUY){ a.href = BUY; a.target = "_blank"; a.rel = "noopener"; } else { a.classList.add("off"); if (a.classList.contains("btn")) a.textContent = "Buy at launch"; } });
+    document.querySelectorAll("[data-x]").forEach(a => { if (C.x){ a.href = C.x; a.target = "_blank"; a.rel = "noopener"; } else (a.closest("li") || a).hidden = true; });
+    document.querySelectorAll("[data-docs]").forEach(a => a.href = C.docs + (a.dataset.docs ? "#" + a.dataset.docs : ""));
+    document.querySelectorAll("[data-ticker]").forEach(el => el.textContent = TICK);
+    paintWallet();
+  }
+
+  /* ---------- fee split ---------- */
+  const FEE_COLORS = ["var(--data)", "var(--ink-2)", "var(--faint)", "var(--line-2)"];
+  function feeSplit(el, total){
+    const f = C.fees || [], sum = f.reduce((a, x) => a + x.pct, 0) || 100;
+    el.innerHTML = `<div class="rh"><b>Where the fees go</b><span class="dot">${total != null ? esc(total) : "per trade"}</span></div>
+      <div class="split">${f.map((x, i) => `<i style="width:${x.pct / sum * 100}%;background:${FEE_COLORS[i % 4]}"></i>`).join("")}</div>
+      ${f.map((x, i) => `<div class="rl"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;background:${FEE_COLORS[i % 4]}"></i>${esc(x.label.replace("$TOKEN", TICK))}</span><em>${Math.round(x.pct / sum * 100)}%</em>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}`;
+  }
+
+  /* ---------- boot ---------- */
+  function start(render, every = 30000){
+    wire(); setDots(); render();
+    const tick = async () => { await loadCoins(); setDots(); render(); };
+    tick(); setInterval(tick, every); setInterval(render, 15000);
+  }
+
+  return {
+    C, CA, TICK, BUY, isAddr, esc, clean, short, clamp, num, usd, pct, age, av, coinUrl,
+    getJSON, fetchVia, rpc, loadPrices, info, get solUsd(){ return solUsd; },
+    loadCoins, sortCoins, coinRow, COIN_COLS, COIN_HEAD, prog,
+    get coins(){ return coins; }, get mode(){ return mode; }, set mode(v){ mode = v; }, modeText, setDots,
+    get wallet(){ return wallet; }, onWallet: f => onW.push(f), copy, wire, feeSplit, start
+  };
+})();
+</script>
+<script src="vendor/html-to-image.js" defer></script>
+<script>
+/* ===== WRAPPED ===== */
+const L = Lab, put = (id, h) => { const e = $(id); if (e) e.innerHTML = h; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmt = (v, d = 0) => Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const solFmt = v => Math.abs(v) >= 100 ? fmt(v, 0) : Math.abs(v) >= 10 ? fmt(v, 1) : fmt(v, 2);
+const sgnSol = v => (v >= 0 ? "+" : "−") + solFmt(Math.abs(v));
+/* the logo mark with fixed colours per card tone, so exported PNGs keep every detail */
+const TONE = { paper: ["#100E0B", "#FAF7F0"], blue: ["#F1ECE2", "#2B36F0"], ink: ["#F1ECE2", "#100E0B"] };
+const MARK = tone => { const [fg, bg] = TONE[tone] || TONE.paper; return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="1.5" width="16" height="21" rx="3.5" fill="${fg}"/><path d="M7 5h2.6" stroke="${bg}" stroke-width="1.6" stroke-linecap="round"/><path d="M11.2 5h1.6M14.4 5h2.6" stroke="${bg}" stroke-width="1.6" stroke-linecap="round" opacity=".45"/><rect x="7" y="12.5" width="2.6" height="6.5" rx=".6" fill="${bg}"/><rect x="10.7" y="9" width="2.6" height="10" rx=".6" fill="${bg}"/><rect x="14.4" y="15" width="2.6" height="4" rx=".6" fill="${bg}"/></svg>`; };
+const YEAR = 2026, T0 = Date.UTC(YEAR, 0, 1) / 1000, T1 = Date.UTC(YEAR + 1, 0, 1) / 1000;
+const ONLINE = /^https?:$/.test(location.protocol);
+
+/* days left in the year: the hook is the deadline */
+const DAYS = Math.max(0, Math.ceil((new Date(YEAR + 1, 0, 1) - new Date()) / 864e5));
+document.querySelectorAll("[data-days]").forEach(el => el.textContent = `${DAYS} days left in ${YEAR}`);
+
+/* ---------- the example wrap (clearly labelled demo data) ---------- */
+const DEMO = {
+  demo: true, wallet: null, sol: 70.9,
+  trades: 4812, coins: 1203,
+  months: [212, 388, 812, 640, 455, 301, 276, 350, 498, 407, 322, 151],
+  hours: [180, 240, 410, 612, 380, 160, 70, 40, 35, 50, 90, 130, 150, 170, 190, 220, 260, 240, 230, 250, 270, 300, 260, 215],
+  best: { sym: "FLOAT", in: 0.42, out: 38.6, held: "6 hours" },
+  worst: { sym: "JOSE", in: 14.2, out: 1.8, held: "19 days" },
+  pnl: { in: 2140.6, out: 2224.7 },
+  fees: { platform: 12.9, terminal: 9.4, priority: 5.8, tips: 3.5 }, volume: 4365.3,
+  round: { sym: "BUOY", peak: 46.2, end: 2.1, path: [0, 3, 2, 8, 14, 11, 22, 31, 27, 39, 46.2, 33, 18, 9, 5, 2.1] },
+  hold: { sym: "PI", n: 212, unit: "days", from: "14 Apr", to: "12 Nov" },
+  rugs: 37, type: "Flipper", median: "14 min", scores: { Sniper: 31, Flipper: 58, Holder: 11 }, top: 6
+};
+
+/* ---------- card renderers: each returns [tone, text column, chart] ---------- */
+function big(main, unit = "", cls = ""){
+  const w = ch => /[0-9]/.test(ch) ? .7 : /[.,]/.test(ch) ? .28 : /[+−-]/.test(ch) ? .62 : ch === " " ? .3 : /[A-Z]/.test(ch) ? .8 : .66;
+  const em = [...String(main)].reduce((a, c) => a + w(c), 0) + (unit ? [...unit].reduce((a, c) => a + w(c), 0) * .36 + .08 : 0);
+  return `<div class="s-big ${cls}" style="--fs:${Math.min(22, 78 / em).toFixed(2)}cqw">${L.esc(main)}${unit ? `<small>${L.esc(unit)}</small>` : ""}</div>`;
+}
+const MON = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const hourLabel = h => h === 0 ? "12 AM" : h < 12 ? h + " AM" : h === 12 ? "12 PM" : (h - 12) + " PM";
+function bars(vals, axis, cls = ""){
+  const mx = Math.max(1, ...vals), pk = vals.indexOf(Math.max(...vals));
+  return `<div class="s-bars ${vals.length > 12 ? "h24" : ""}">${vals.map((v, i) => `<i class="${i === pk && v > 0 ? "pk" : ""}" style="height:${Math.max(3, v / mx * 100)}%"></i>`).join("")}</div><div class="s-axis ${cls}">${axis.map(a => `<span>${a}</span>`).join("")}</div>`;
+}
+const sym = s => "$" + L.esc(String(s || "?").toUpperCase().slice(0, 12));
+const CARDS = [
+  ["Trades", w => { const mx = Math.max(...w.months), m = w.months.indexOf(mx);
+    return ["blue", `<div class="s-kick">Your ${YEAR} · Trades</div>${big(fmt(w.trades))}<p class="s-sub">trades across <b>${fmt(w.coins)} ${w.coins === 1 ? "coin" : "coins"}</b>.</p>`,
+      `<div class="s-viz">${bars(w.months, MON)}<p class="s-note">Busiest month: ${MONTH[m]}, ${fmt(mx)} trades</p></div>`]; }],
+  ["Best trade", w => { const b = w.best;
+    if (!b) return ["ink", `<div class="s-kick">Best trade</div>${big("—")}<p class="s-sub">No closed trades in ${YEAR} yet. Nothing sold, nothing counted.</p>`, ""];
+    const p = b.out - b.in;
+    return ["ink", `<div class="s-kick">Best trade</div>${big(sgnSol(p), "SOL", p >= 0 ? "up" : "down")}<div class="s-coin"><i>${sym(b.sym)}</i><span>${b.in > 0 ? fmt(b.out / b.in, b.out / b.in >= 10 ? 0 : 1) + "x" : ""}</span></div>`,
+      `<div class="s-viz s-rows"><div><span>In</span><em>${solFmt(b.in)} SOL</em></div><div><span>Out</span><em>${solFmt(b.out)} SOL</em></div><div><span>Held</span><em>${L.esc(b.held)}</em></div></div>`]; }],
+  ["Worst trade", w => { const b = w.worst;
+    if (!b) return ["paper", `<div class="s-kick">Worst trade</div>${big("—")}<p class="s-sub">No losing trades closed in ${YEAR}. Respect.</p>`, ""];
+    const p = b.out - b.in;
+    return ["paper", `<div class="s-kick">Worst trade</div>${big(sgnSol(p), "SOL", p < 0 ? "down" : "up")}<div class="s-coin"><i>${sym(b.sym)}</i><span>${b.in > 0 ? fmt(b.out / b.in * 100 - 100, 0) + "%" : ""}</span></div>`,
+      `<div class="s-viz s-rows"><div><span>In</span><em>${solFmt(b.in)} SOL</em></div><div><span>Out</span><em>${solFmt(b.out)} SOL</em></div><div><span>Held</span><em>${L.esc(b.held)}</em></div></div>`]; }],
+  ["Realized PnL", w => { const p = w.pnl.out - w.pnl.in;
+    return ["blue", `<div class="s-kick">Realized PnL</div>${big(sgnSol(p), "SOL")}<p class="s-sub"><b>${p >= 0 ? "" : "−"}$${fmt(Math.abs(p * w.sol))}</b> at today’s SOL price. Counted in SOL, in and out of every swap.</p>`,
+      `<div class="s-viz s-rows"><div><span>Cost of what you sold</span><em>${solFmt(w.pnl.in)}</em></div><div><span>What you sold it for</span><em>${solFmt(w.pnl.out)}</em></div></div>`]; }],
+  ["Fees paid", w => { const f = w.fees, t = f.platform + f.terminal + f.priority + f.tips;
+    const parts = [["Platform", f.platform, "var(--s-ink)"], ["Terminal", f.terminal, "var(--s-acc)"], ["Priority fees", f.priority, "var(--s-dim)"], ["Tips", f.tips, "var(--s-line)"]];
+    return ["ink", `<div class="s-kick">Fees paid</div>${big(solFmt(t), "SOL")}<p class="s-sub"><b>$${fmt(t * w.sol)}</b>.${w.volume > 0 ? ` That’s ${fmt(t / w.volume * 100, 1)}% of everything you traded.` : ""}</p>`,
+      `<div class="s-viz"><div class="s-split">${parts.map(([, v, c]) => `<i style="flex:${Math.max(v, t * .01)};background:${c}"></i>`).join("")}</div><div class="s-rows">${parts.map(([k, v, c]) => `<div><span><i class="s-sw" style="background:${c}"></i>${k}</span><em>${solFmt(v)} SOL</em></div>`).join("")}</div></div>`]; }],
+  ["Biggest round trip", w => { const r = w.round;
+    if (!r) return ["paper", `<div class="s-kick">Biggest round trip</div>${big("None")}<p class="s-sub">No coin gave back a big gain this year. <b>Clean exits.</b></p>`, ""];
+    const mx = Math.max(...r.path), mn = Math.min(0, ...r.path), n = r.path.length - 1, y = v => (40 - (v - mn) / ((mx - mn) || 1) * 38).toFixed(1);
+    const pts = r.path.map((v, i) => `${(i / n * 100).toFixed(1)},${y(v)}`).join(" "), pi = r.path.indexOf(mx);
+    return ["paper", `<div class="s-kick">Biggest round trip · ${sym(r.sym)}</div>${big("+" + solFmt(r.peak), "SOL")}<p class="s-sub">That’s how far up you were. It ended at <b>${sgnSol(r.end)} SOL</b>.</p>`,
+      `<div class="s-viz"><svg class="s-line" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--s-ink)" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><line x1="${(pi / n * 100).toFixed(1)}" x2="${(pi / n * 100).toFixed(1)}" y1="2" y2="40" stroke="var(--s-acc)" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/></svg><div class="s-axis sp"><span>Entry</span><span style="text-align:center">Peak</span><span style="text-align:right">Exit</span></div></div>`]; }],
+  ["Longest hold", w => { const h = w.hold;
+    if (!h) return ["blue", `<div class="s-kick">Longest hold</div>${big("—")}<p class="s-sub">No holds to show yet.</p>`, ""];
+    return ["blue", `<div class="s-kick">Longest hold</div>${big(fmt(h.n), h.unit)}<p class="s-sub">You held <b>${sym(h.sym)}</b> longer than anything else this year.</p>`,
+      `<div class="s-viz s-rows"><div><span>Bought</span><em>${L.esc(h.from)}</em></div><div><span>${h.to === "Still holding" ? "Status" : "Sold"}</span><em>${L.esc(h.to)}</em></div></div>`]; }],
+  ["Rugs survived", w => { const n = Math.min(40, w.rugs);
+    return ["ink", `<div class="s-kick">Rugs survived</div>${big(fmt(w.rugs))}<p class="s-sub">${w.rugs === 1 ? "coin" : "coins"} fell <b>90%+</b> while you were holding ${w.rugs === 1 ? "it" : "them"}. You’re still here.</p>`,
+      `<div class="s-viz s-dots">${Array.from({ length: 40 }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>`]; }],
+  ["Your hours", w => { const mx = Math.max(...w.hours), h = w.hours.indexOf(mx);
+    return ["paper", `<div class="s-kick">When you trade</div>${big(hourLabel(h))}<p class="s-sub">Your busiest hour. <b>${fmt(mx)} trades</b> started in it this year.</p>`,
+      `<div class="s-viz">${bars(w.hours, ["00", "", "", "", "", "", "06", "", "", "", "", "", "12", "", "", "", "", "", "18", "", "", "", "", ""], "sp")}</div>`]; }],
+  ["Trader type", w => {
+    const line = { Sniper: "In at the first block, out before the second.", Flipper: "In fast, out faster.", Holder: "You let them cook." }[w.type] || "";
+    return ["blue", `<div class="s-kick">Your trader type</div>${big(w.type)}<p class="s-sub">${line} Median hold: <b>${L.esc(w.median)}</b>.</p>`,
+      `<div class="s-viz s-type">${Object.entries(w.scores).map(([k, v]) => `<div class="${k === w.type ? "me" : ""}"><span>${k}</span><span class="b"><i style="width:${v}%"></i></span><em>${v}</em></div>`).join("")}<p class="s-note">Top ${w.top}% of trenchers<span class="s-est">just for fun</span></p></div>`]; }]
+];
+
+function card(w, i, seg){
+  const [tone, head, viz] = CARDS[i][1](w);
+  const segs = seg ? `<div class="s-seg">${CARDS.map((_, k) => `<i class="${k < i ? "done" : k === i ? "on" : ""}"></i>`).join("")}</div>` : "";
+  const who = w.wallet ? L.short(w.wallet) : "Example wallet";
+  return { tone, html: `<div class="s">${segs}<div class="s-top"><span class="m">${MARK(tone)}WRAPPED</span><span class="y">${YEAR}</span></div><div class="s-body"><div class="s-l">${head}</div>${viz}</div><div class="s-foot"><b>${L.esc(who)}</b><span>${L.esc(L.C.domain || L.TICK)}</span></div></div>` };
+}
+
+/* ---------- story players: the hero stage and the full-screen viewer ---------- */
+const DUR = 5000;
+let wrap = DEMO, fmtMode = "story";
+function player(el, opt){
+  const P = { i: 0, t: null };
+  P.show = i => {
+    P.i = (i + CARDS.length) % CARDS.length;
+    const c = card(wrap, P.i, true);
+    el.className = "story t-" + c.tone + (opt.sq && fmtMode === "square" ? " sq" : ""); el.style.setProperty("--dur", DUR + "ms"); el.innerHTML = c.html;
+    el.setAttribute("aria-label", CARDS[P.i][0]);
+    opt.after && opt.after(P.i);
+    clearTimeout(P.t); P.t = setTimeout(() => P.show(P.i + 1), DUR);
+  };
+  P.stop = () => clearTimeout(P.t);
+  return P;
+}
+const stage = player($("front"), { after: i => {
+  ["g1", "g2"].forEach((id, k) => { $(id).className = `story ghost ${id} t-` + card(wrap, (i + k + 1) % CARDS.length, false).tone; });
+  put("cap-n", `${i + 1} / ${CARDS.length}`);
+  document.querySelectorAll("#deck button").forEach((b, k) => b.classList.toggle("on", k === i));
+} });
+const viewer = player($("v-card"), { sq: true, after: i => { put("v-n", `${i + 1} / ${CARDS.length} · ${CARDS[i][0]}`); $("v-card-w").classList.toggle("sq", fmtMode === "square"); } });
+put("deck", CARDS.map(([n], i) => `<button type="button" data-i="${i}"><span>${String(i + 1).padStart(2, "0")}</span>${n}</button>`).join(""));
+$("deck").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) stage.show(+b.dataset.i); });
+$("tap-l").addEventListener("click", () => stage.show(stage.i - 1));
+$("tap-r").addEventListener("click", () => stage.show(stage.i + 1));
+$("play-demo").addEventListener("click", () => { wrap = DEMO; setWho(); stage.show(0); renderGrid(); renderYours(); $("stage").scrollIntoView({ behavior: "smooth", block: "center" }); });
+function openViewer(i){ stage.stop(); $("viewer").hidden = false; document.body.style.overflow = "hidden"; viewer.show(i || 0); }
+function closeViewer(){ viewer.stop(); $("viewer").hidden = true; document.body.style.overflow = ""; stage.show(stage.i); }
+$("v-x").addEventListener("click", closeViewer);
+$("v-l").addEventListener("click", () => viewer.show(viewer.i - 1));
+$("v-r").addEventListener("click", () => viewer.show(viewer.i + 1));
+$("v-dl").addEventListener("click", () => saveCard(viewer.i, $("v-dl")));
+$("v-sh").addEventListener("click", () => shareCard(viewer.i, $("v-sh")));
+addEventListener("keydown", e => {
+  if ($("viewer").hidden) return;
+  if (e.key === "Escape") closeViewer(); else if (e.key === "ArrowRight") viewer.show(viewer.i + 1); else if (e.key === "ArrowLeft") viewer.show(viewer.i - 1);
+});
+function setWho(){ put("cap-who", wrap.demo ? `<b>Example wrap</b> · demo data` : `<b>${L.esc(L.short(wrap.wallet))}</b> · your ${YEAR} · <button type="button" id="cap-play">Full screen</button>`); const b = $("cap-play"); if (b) b.addEventListener("click", () => openViewer(stage.i)); }
+
+/* ---------- the deck grid + downloads ---------- */
+function renderGrid(){
+  put("cards-h", wrap.demo ? "The deck" : "Your deck");
+  put("cards-p", wrap.demo ? "Ten cards, built from your own on-chain year. This is the example deck. Paste a wallet above to get yours." : `Ten cards for ${L.esc(L.short(wrap.wallet))}. Tap one to play it as a story, or download them for X, Instagram and TikTok.`);
+  put("grid", CARDS.map(([n], i) => { const c = card(wrap, i, false); return `<div class="cell"><div class="story t-${c.tone} ${fmtMode === "square" ? "sq" : ""}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${L.esc(n)}">${c.html}</div><div class="row"><b><span>${String(i + 1).padStart(2, "0")}</span>${L.esc(n)}</b><button class="btn sm" type="button" data-dl="${i}">Download</button></div></div>`; }).join(""));
+}
+$("grid").addEventListener("click", e => {
+  const d = e.target.closest("[data-dl]"); if (d){ saveCard(+d.dataset.dl, d); return; }
+  const s = e.target.closest(".story[data-i]"); if (s) openViewer(+s.dataset.i);
+});
+$("grid").addEventListener("keydown", e => { const s = e.target.closest(".story[data-i]"); if (s && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openViewer(+s.dataset.i); } });
+$("fmt").addEventListener("click", e => { const b = e.target.closest("button[data-fmt]"); if (!b) return; fmtMode = b.dataset.fmt; $("fmt").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderGrid(); });
+$("play-all").addEventListener("click", () => openViewer(0));
+$("dl-all").addEventListener("click", async () => { const b = $("dl-all"); for (let i = 0; i < CARDS.length; i++){ await saveCard(i, b, `${i + 1} / ${CARDS.length}`); await sleep(350); } });
+
+async function cardPng(i){
+  if (!window.htmlToImage) throw new Error("export not loaded");
+  const sq = fmtMode === "square", host = document.createElement("div");
+  host.style.cssText = "position:fixed;left:-30000px;top:0;width:540px;pointer-events:none";
+  const c = card(wrap, i, false);
+  host.innerHTML = `<div class="story x t-${c.tone} ${sq ? "sq" : ""}" style="width:540px">${c.html}</div>`;
+  document.body.appendChild(host);
+  try { await document.fonts.ready; return await htmlToImage.toBlob(host.firstChild, { pixelRatio: 2, width: 540, height: sq ? 540 : 960 }); }
+  finally { host.remove(); }
+}
+const fileName = i => `wrapped-${YEAR}-${String(i + 1).padStart(2, "0")}-${CARDS[i][0].toLowerCase().replace(/[^a-z]+/g, "-")}-${fmtMode === "square" ? "1x1" : "9x16"}.png`;
+async function busy(btn, label, fn){
+  const o = btn.dataset.l || (btn.dataset.l = btn.textContent); btn.textContent = label; btn.disabled = true;
+  try { await fn(); btn.textContent = o; } catch (e){ btn.textContent = "Try again"; setTimeout(() => btn.textContent = o, 2000); }
+  finally { btn.disabled = false; }
+}
+function saveCard(i, btn, label){
+  return busy(btn, label || "Saving…", async () => {
+    const blob = await cardPng(i), url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = fileName(i); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  });
+}
+const shareText = () => `My ${YEAR} in the trenches, wrapped. ${L.TICK}${L.C.domain ? " " + L.C.domain : ""}`;
+function shareCard(i, btn){
+  return busy(btn, "Preparing…", async () => {
+    const blob = await cardPng(i), file = new File([blob], fileName(i), { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){ try { await navigator.share({ files: [file], text: shareText() }); } catch (e){} return; }
+    const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = fileName(i); a.click(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    open(`https://x.com/intent/post?text=${encodeURIComponent(shareText())}`, "_blank", "noopener");
+  });
+}
+
+/* ---------- reading the wallet ---------- */
+const WSOL = "So11111111111111111111111111111111111111112";
+const IGNORE = new Set([WSOL, "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn", "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So", "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1", "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v", "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm"]);
+/* Jito and Helius Sender tip accounts */
+const TIPS = new Set(["96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5", "HFqU5x63VTqvQss8hp11i4wVV8bD44PvwucfZ2bU7gRe", "Cw8CFyM9FkoMi7K7Crf6HNQqf4uEMzpKw6QNghXLvLkY", "ADaUMid9yfUytqMBgopwjb2DTLSokTSzL1zt6iGPaS49", "DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh", "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt", "DttWaMuVvTiduZRnguLF7jNxTgiMBZ1hyAumKUiL2KRL", "3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT", "4ACfpUFoaSD9bfPdeu6DBt89gB6ENTeHBXCAi87NhDEE", "D2L6yPZ2FmmmTKPgzaMKdhu6EWZcTpLy1Vhx8uvZe7NZ", "9bnz4RShgq1hAnLnZbP8kbgBg1kEmcJBYQq3gQbmnSta"]);
+/* terminal and trading-bot fee wallets (same list as KEYRING) */
+const APPS = {"7LCZckF6XXGQ1hDY6HFXBKWAtiUgL9QY5vj1C4Bn1Qjj":"Axiom","4V65jvcDG9DSQioUVqVPiUcUY9v6sb6HKtMnsxSKEz5S":"Axiom","CeA3sPZfWWToFEBmw5n1Y93tnV66Vmp8LacLzsVprgxZ":"Axiom","AaG6of1gbj1pbDumvbSiTuJhRCRkkUNaWVxijSbWvTJW":"Axiom","7oi1L8U9MRu5zDz5syFahsiLUric47LzvJBQX6r827ws":"Axiom","9kPrgLggBJ69tx1czYAbp7fezuUmL337BsqQTKETUEhP":"Axiom","DKyUs1xXMDy8Z11zNsLnUg3dy9HZf6hYZidB6WodcaGy":"Axiom","4FobGn5ZWYquoJkxMzh2VUAWvV36xMgxQ3M7uG1pGGhd":"Axiom","76sxKrPtgoJHDJvxwFHqb3cAXWfRHFLe3VpKcLCAHSEf":"Axiom","H2cDR3EkJjtTKDQKk8SJS48du9mhsdzQhy8xJx5UMqQK":"Axiom","8m5GkL7nVy95G4YVUbs79z873oVKqg2afgKRmqxsiiRm":"Axiom","4kuG6NsAFJNwqEkac8GFDMMheCGKUPEbaRVHHyFHSwWz":"Axiom","8vFGAKdwpn4hk7kc1cBgfWZzpyW3MEMDATDzVZhddeQb":"Axiom","86Vh4XGLW2b6nvWbRyDs4ScgMXbuvRCHT7WbUT3RFxKG":"Axiom","DZfEurFKFtSbdWZsKSDTqpqsQgvXxmESpvRtXkAdgLwM":"Axiom","5L2QKqDn5ukJSWGyqR4RPvFvwnBabKWqAqMzH4heaQNB":"Axiom","DYVeNgXGLAhZdeLMMYnCw1nPnMxkBN7fJnNpHmizTrrF":"Axiom","Hbj6XdxX6eV4nfbYTseysibp4zZJtVRRPn2J3BhGRuK9":"Axiom","846ah7iBSu9ApuCyEhA5xpnjHHX7d4QJKetWLbwzmJZ8":"Axiom","5BqYhuD4q1YD3DMAYkc1FeTu9vqQVYYdfBAmkZjamyZg":"Axiom","AVUCZyuT35YSuj4RH7fwiyPu82Djn2Hfg7y2ND2XcnZH":"Photon","BB5dnY55FXS1e1NXqZDwCzgdYJdMCj3B92PU6Q5Fb6DT":"GMGN","7sHXjs1j7sDJGVSMSPjD1b4v3FD6uRSvRWfhRdfv5BiA":"GMGN","HeZVpHj9jLwTVtMMbzQRf6mLtFPkWNSg11o68qrbUBa3":"GMGN","ByRRgnZenY6W2sddo1VJzX9o4sMU4gPDUkcmgrpGBxRy":"GMGN","DXfkEGoo6WFsdL7x6gLZ7r6Hw2S6HrtrAQVPWYx2A1s9":"GMGN","3t9EKmRiAUcQUYzTZpNojzeGP1KBAVEEbDNmy6wECQpK":"GMGN","DymeoWc5WLNiQBaoLuxrxDnDRvLgGZ1QGsEoCAM7Jsrx":"GMGN","dBhdrmwBkRa66XxBuAK4WZeZnsZ6bHeHCCLXa3a8bTJ":"GMGN","6TxjC5wJzuuZgTtnTMipwwULEbMPx5JPW3QwWkdTGnrn":"GMGN","9RYJ3qr5eU5xAooqVcbmdeusjcViL5Nkiq7Gske3tiKq":"BullX","F4hJ3Ee3c5UuaorKAMfELBjYCjiiLH75haZTKqTywRP3":"BullX","J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5":"Terminal (Padre)","DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb":"Terminal (Padre)","9yMwSPk9mrXSN7yDHUuZurAh1sjbJsfpUqjZ7SvVtdco":"Trojan","BBYXdwhqbCxVRVtnuMTTxh8biNisz3ZxsnHfr44jXytR":"Trojan","92Med3qeK7duC5iiYsHX38H2f2twJfRsSx93oNrza2VH":"Trojan","2jwHNxavSoMZMEDbT1eV9PcPt5dDcayCqM6MkgaPpmWQ":"Trojan","65gDv7pZQCZELsNpNYSFEBtNFpWZAbxmRFB6BGMqFkHH":"Trojan","BWgb8wR1FEGiu1jCDSKuHKf752W27b4iN6SvoNCiK4qp":"Trojan","8jgg7moFJkHyTtAv9M6RBSPMp2oXeXhuiUMKW8YbYCWn":"Trojan","ZG98FUCjb8mJ824Gbs6RsgVmr1FhXb2oNiJHa2dwmPd":"BonkBot","7HeD6sLLqAnKVRuSfc1Ko3BSPMNKWgGTiWLKXJF31vKM":"Bloom","MaestroUL88UBnZr3wfoN7hqmNWFi3ZYCGqZoJJHE36":"Maestro","FRMxAnZgkW58zbYcE7Bxqsg99VWpJh6sMP5xLzAWNabN":"Maestro","8r2hZoDfk5hDWJ1sDujAi2Qr45ZyZw5EQxAXiMZWLKh2":"Banana Gun","Cj297UauzMX64FU9dKJZRUBWszJ7tEWpVheasq4CfATV":"Banana Gun","HKMh8nV3ysSofRi23LsfVGLGQKB415QAEfZT96kCcVj4":"Banana Gun","7tQiiBdKoScWQkB1RmVuML7DBGnR31cuKPEtMM7Vy5SA":"Banana Gun","4BBNEVRgrxVKv9f7pMNE788XM1tt379X9vNjpDH2KCL7":"Banana Gun","47hEzz83VFR23rLTEeVm9A7eFzjJwjvdupPPmX3cePqF":"Banana Gun","EMbqD9Y9jLXEa3RbCR8AsEW1kVa3EiJgDLVgvKh4qNFP":"Banana Gun","Lk693UiTzQC4vobasRS1QGcYA9D6RGYLjHp1bWreQtM":"Banana Gun","noVaE91mUL5jTb8e9Vf6dqJdNPzJpEQ3uAdnQ8h4nVz":"Nova","noVakKQGTTjpHARvecAUbVnc85AatCLm3ijDFk8JXZB":"Nova","FBYmU5XbRgX2DV2i2SpPPpHpXmf6mdZS98wQChmUyMba":"Telemetry","EvMii962PiDkygT6qHWVTDamadqhDyHu4Mco7aNfRsp8":"Vector","5Arp4KGGXdobT8LxSBLRLUDYEa3rh77frgEYsvTHTYka":"Vector","5W3rMZSgus2mQVb2dYA9qR8Z1YLzcu5fjBNm8P3wmoEw":"Vector","GdZJRqonwzeWRneFVrniwU5PeQqJa7bB8G12qdQqhU1H":"Vector","7etTJL5WnHidy4AD1JbwBo76BtPtnxAmRRbG7un6QjYX":"Vector","66eUcZJT8BNQZoGiLGfv9yBts2uxWQxCy3UuBnDT5rG1":"Vector","BtqgEzQDCH3JFjJ6hFRsQB7Aacg9zmV6yDR96vH5vyC5":"Vector","s1gnrNn3b3zs1MCAGYzXsBn13v41HP9nq4JZZGpLESL":"Vector","9ZeKZdYzVii2a22ajnXSkVrqkwkkyjWpkjT3oVyEqw46":"Vector","8YihpEuQnMoRYgRPdWSPbVLXmP8Fwzzbr8YZCYY6Fmf1":"Vector","9umoGVjHCM5mm4UTyjq9QstAvg2DxdhgdECBuqkjji6x":"Vector","25mYnjJ2MXHZH6NvTTdA63JvjgRVcuiaj6MRiEQNs1Dq":"Phantom swaps","9yj3zvLS3fDMqi1F8zhkaWfq8TZpZWHe6cz1Sgt7djXf":"Phantom swaps","8psNvWTrdNTiVRNzAgsou9kETXNJm2SXZyaKuJraVRtf":"Phantom swaps","CnmA6Zb8hLrG33AT4RTzKdGv1vKwRBKQQr8iNckvv8Yg":"Phantom swaps","2rQZb9xqQGwoCMDkpabbzDB9wyPTjSPj9WNhJodTaRHm":"Phantom swaps","9gnLg6NtVxaASvxtADLFKZ9s8yHft1jXb1Vu6gVKvh1J":"Phantom swaps","wtpXRqKLdGc7vpReogsRugv6EFCw4HBHcxm8pFcR84a":"Phantom swaps","D1NJy3Qq3RKBG29EDRj28ozbGwnhmM5yBUp8PonSYUnm":"Phantom swaps","DWxU1Ew5yjFebSui8xzRYPE3FwgGzp8F1iKcQFyUezJX":"Phantom swaps","2xaPstY4XqJ2gUA1mpph3XmvmPZGuTuJ658AeqX3gJ6F":"Phantom swaps","Dsx5h4jk8vyQjd8B9JF9cydNTz87KgPqUG2QCGH9PjCh":"Phantom swaps","HEPL5rTb6n1Ax6jt9z2XMPFJcDe9bSWvWQpsK7AMcbZg":"Sol Trading Bot","K1LRSA1DSoKBtC5DkcvnermRQ62YxogWSCZZPWQrdG5":"Sol Trading Bot","F34kcgMgCF7mYWkwLN3WN7KrFprr2NbwxuLvXx4fbztj":"Sol Trading Bot","96aFQc9qyqpjMfqdUeurZVYRrrwPJG2uPV6pceu4B1yb":"Sol Trading Bot","3kxSQybWEeQZsMuNWMRJH4TxrhwoDwfv41TNMLRzFP5A":"MevX","BS3CyJ9rRC4Tp8G7f86r6hGvuu3XdrVGNVpbNM9U5WRZ":"MevX","4Lpvp1q69SHentfYcMBUrkgvppeEx6ovHCSYjg4UYXiq":"MevX","CPixcsP8LEMeUoavaHG3bdkywR8s4mZXNN3mYUgbXFev":"Magnum","8dEe5BM7irAnHtJ6SSWwCRf7njgnyczS3jPrvJJs88U5":"Magnum","8FEE2ghpWPoxsypBLW87yyqmChjUbcZz41V7bzfiJqGF":"Unibot","7Yr577ubghnmUTvFgB23iPw3FWReMt18WehCz2b2c9mV":"Unibot","9cSuF94JWPb1HQzWMcifJzkoggwAtfjsojcUqny5XuJy":"Shuriken","G9PhF9C9H83mAjjkdJz4MDqkufiTPMJkx7TnKE1kFyCp":"Pepe Boost","3Pu1V4duyLyVpAJue1kLAfr74nGjQ3JDzj3aJjnoEXuL":"Looter","97VmzkjX9w8gMFS2RnHTSjtMEDbifGXBq9pgosFdFnM":"TradeWiz","CWEfC6fLi552zE2KFxhPiBAZUWdT78gMd8NGENik2zfE":"AutoSnipe","6MgcmcZJXfyux7rRSsvjWaG8iegQ29KLxMtWHKoCZ7fn":"Soul Sniper","J3W8Bv948phnEYFCHaSF9CPxbsdRn2LFjBCUwC7Vo5AN":"Sol Gun","BzmpLvrhZHKoXV7CW9F1AVPnie3hNh2JK3BRdHL4Zcya":"Bitfoot","6qgwjhV2RQxcPffRdtQBTTEezRykQKXqhcDyv1z3r9tq":"Alpha Dex","55vkTc7nZoUQM92AfQG7T8bkNKD4TbWeBPRg8KjyUZre":"Prophet Bots","Hgckz7Sv8Q5grhLXxDFXGaJD6StPE7Yu8gz611nn1wKS":"Prophet Bots"};
+
+/* the same compact row the server makes, for quick mode (public RPC, no key) */
+function fromRpc(e, w){
+  const tx = e && e.transaction, m = e && e.meta;
+  if (!tx || !m || !tx.message) return null;
+  const ak = tx.message.accountKeys || [], keys = ak.map(k => typeof k === "string" ? k : k.pubkey);
+  if (keys.length < (m.preBalances || []).length && m.loadedAddresses) keys.push(...(m.loadedAddresses.writable || []), ...(m.loadedAddresses.readonly || []));
+  const i = keys.indexOf(w); if (i < 0) return null;
+  let d = (m.postBalances[i] || 0) - (m.preBalances[i] || 0);
+  const k = {}, tokAcc = new Set();
+  const add = (list, s) => { for (const x of list || []){ tokAcc.add(keys[x.accountIndex]); if (x.owner !== w || !x.uiTokenAmount) continue; const raw = Number(x.uiTokenAmount.amount || 0) * s; if (x.mint === WSOL) d += raw; else k[x.mint] = (k[x.mint] || 0) + raw / Math.pow(10, x.uiTokenAmount.decimals || 0); } };
+  add(m.postTokenBalances, 1); add(m.preTokenBalances, -1);
+  const o = [], scan = ix => { if (!ix || ix.program !== "system" || !ix.parsed || !/^transfer/.test(ix.parsed.type || "")) return; const p = ix.parsed.info || {}; if (p.source === w && p.destination !== w && !tokAcc.has(p.destination)) o.push([p.destination, Number(p.lamports) || 0]); };
+  (tx.message.instructions || []).forEach(scan); (m.innerInstructions || []).forEach(g => (g.instructions || []).forEach(scan));
+  const sigs = tx.signatures || [];
+  return { s: sigs[0], t: e.blockTime || 0, e: m.err ? 1 : 0, f: keys[0] === w ? (m.fee || 0) : 0, n: sigs.length || 1, d, k, o, g: ak[i] && ak[i].signer ? 1 : 0 };
+}
+
+let run = 0, srcMode = "checking";
+async function readYear(addr, onPage){
+  const id = ++run, all = [], cap = { gtfa: 30, enh: 80 };
+  let mode = "gtfa", cursor = "", pages = 0, partial = false, retries = 0;
+  if (srcMode !== "live") return quick(addr, onPage, id);
+  for (;;){
+    if (id !== run) throw new Error("cancelled");
+    const u = `/api/history?address=${addr}&since=${T0}&until=${T1}&mode=${mode}` + (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
+    let r = null;
+    try { r = await fetch(u); } catch (e){ r = null; }
+    if (r && r.status === 409 && mode === "gtfa"){ mode = "enh"; cursor = ""; all.length = 0; pages = 0; continue; }
+    if (!r || r.status === 429 || r.status >= 500){ if (++retries > 4) throw new Error("upstream"); await sleep(1500 * retries); continue; }
+    if (!r.ok) throw new Error("upstream");
+    retries = 0;
+    const j = await r.json();
+    all.push(...(j.txs || [])); pages++;
+    onPage(all, mode);
+    if (!j.next || !(j.txs || []).length) break;
+    if (pages >= cap[mode]){ partial = true; break; }
+    cursor = j.next;
+    if (mode === "enh") await sleep(520);
+  }
+  return { txs: all, partial, src: mode };
+}
+/* quick mode: without the Helius key, read the latest 150 transactions straight from Solana's public RPC */
+async function quick(addr, onPage, id){
+  const sigs = await L.rpc("getSignaturesForAddress", [addr, { limit: 1000 }]);
+  const inYear = (sigs || []).filter(s => s.blockTime >= T0 && s.blockTime < T1);
+  const pick = inYear.slice(0, 150), out = []; let i = 0;
+  const worker = async () => {
+    while (i < pick.length){
+      if (id !== run) return;
+      const s = pick[i++];
+      for (let tries = 0; tries < 3; tries++){
+        try { const t = await L.rpc("getTransaction", [s.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]); const row = t && fromRpc(t, addr); if (row) out.push(row); break; }
+        catch (e){ await sleep(900 * (tries + 1)); }
+      }
+      onPage(out, "quick", pick.length);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  if (id !== run) throw new Error("cancelled");
+  return { txs: out, partial: inYear.length > pick.length || sigs.length >= 1000, src: "quick" };
+}
+
+/* ---------- turning transactions into a year ---------- */
+function durText(s){
+  if (s < 90) return Math.max(1, Math.round(s)) + " sec";
+  if (s < 5400) return Math.round(s / 60) + " min";
+  if (s < 172800){ const h = Math.round(s / 3600); return h + (h === 1 ? " hour" : " hours"); }
+  return Math.round(s / 86400) + " days";
+}
+function durBig(s){
+  if (s < 5400) return { n: Math.max(1, Math.round(s / 60)), unit: "min" };
+  if (s < 172800){ const h = Math.round(s / 3600); return { n: h, unit: h === 1 ? "hour" : "hours" }; }
+  const d = Math.round(s / 86400); return { n: d, unit: d === 1 ? "day" : "days" };
+}
+const day = t => new Date(t * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+function compute(addr, txs){
+  const seen = new Set(), list = txs.filter(x => x && x.s && !seen.has(x.s) && seen.add(x.s)).sort((a, b) => a.t - b.t);
+  const Y = { wallet: addr, trades: 0, months: Array(12).fill(0), hours: Array(24).fill(0), fees: { platform: 0, terminal: 0, priority: 0, tips: 0, platformEst: 0 }, apps: {}, failed: 0, failedFee: 0, volume: 0, txCount: list.length, from: list.length ? list[0].t : null };
+  const P = new Map();
+  for (const x of list){
+    if (x.f){ Y.fees.priority += x.f / 1e9; if (x.e){ Y.failed++; Y.failedFee += x.f / 1e9; } }
+    if (x.e) continue;
+    const rest = [];
+    for (const [to, lam] of x.o || []){
+      if (TIPS.has(to)) Y.fees.tips += lam / 1e9;
+      else if (APPS[to]){ Y.fees.terminal += lam / 1e9; Y.apps[APPS[to]] = (Y.apps[APPS[to]] || 0) + lam / 1e9; }
+      else rest.push(lam);
+    }
+    if (!x.g) continue;
+    const ms = Object.keys(x.k || {}).filter(m => !IGNORE.has(m) && x.k[m] !== 0);
+    if (ms.length !== 1) continue;
+    const m = ms[0], tok = x.k[m], d = x.d;
+    const isBuy = tok > 0 && d < 0, isSell = tok < 0 && d > 0;
+    if (!isBuy && !isSell) continue;
+    rest.sort((a, b) => b - a);
+    const base = isBuy ? (rest[0] || -d) : d;
+    const pf = (isBuy ? rest.slice(1) : rest).filter(l => l <= .05 * base && l !== 2039280).reduce((a, b) => a + b, 0) / 1e9;
+    Y.fees.platform += pf;
+    const sol = Math.abs(d) / 1e9;
+    let p = P.get(m);
+    if (!p){ p = { mint: m, first: x.t, last: x.t, lastSell: null, hold: 0, cost: 0, tokBought: 0, boughtSol: 0, sellSol: 0, buyPf: 0, realized: 0, inn: 0, out: 0, tl: [] }; P.set(m, p); }
+    if (isBuy){ p.hold += tok; p.tokBought += tok; p.cost += sol; p.boughtSol += sol; p.buyPf += pf; }
+    else {
+      const t = -tok;
+      if (p.hold > 0){ const st = Math.min(t, p.hold), part = p.cost * st / p.hold, got = sol * st / t; p.realized += got - part; p.inn += part; p.out += got; p.hold -= st; p.cost -= part; if (p.hold <= p.tokBought * 1e-6){ p.hold = 0; p.cost = 0; } }
+      p.sellSol += sol; p.lastSell = x.t;
+    }
+    p.last = x.t; p.tl.push([x.t, tok, isBuy ? -sol : sol]);
+    Y.trades++; Y.volume += sol;
+    const dt = new Date(x.t * 1000); Y.months[dt.getMonth()]++; Y.hours[dt.getHours()]++;
+  }
+  for (const p of P.values()) if (p.boughtSol > 0 && p.buyPf > 0) Y.fees.platformEst += Math.min(.03, p.buyPf / p.boughtSol) * p.sellSol;
+  Y.fees.platform += Y.fees.platformEst;
+  Y.pos = [...P.values()];
+  Y.coins = Y.pos.length;
+  return Y;
+}
+
+async function solPrice(){
+  try { const j = await L.fetchVia("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd"); if (j && j.solana && j.solana.usd) return +j.solana.usd; } catch (e){}
+  await L.loadPrices([]); return L.solUsd || 70.9;
+}
+
+/* biggest round trip: price history for the biggest positions from GeckoTerminal (free, no key) */
+async function roundTrip(Y, cands){
+  const GT = "https://api.geckoterminal.com/api/v2/networks/solana";
+  let best = null;
+  for (const p of cands){
+    try {
+      const pools = await L.fetchVia(`${GT}/tokens/${p.mint}/pools?page=1`);
+      const pool = ((pools && pools.data) || []).find(x => { const r = x.relationships || {}; return r.base_token && r.base_token.data.id === "solana_" + p.mint && r.quote_token && r.quote_token.data.id === "solana_" + WSOL; });
+      if (!pool) continue;
+      const nowS = Date.now() / 1000, end = Math.min(nowS, (p.hold > 0 ? nowS : (p.lastSell || p.last)) + 120), start = p.first - 120, span = end - start;
+      const [tf, agg] = span <= 6e4 ? ["minute", 1] : span <= 3e5 ? ["minute", 5] : span <= 3.6e6 ? ["hour", 1] : ["day", 1];
+      const o = await L.fetchVia(`${GT}/pools/${pool.attributes.address}/ohlcv/${tf}?aggregate=${agg}&before_timestamp=${Math.floor(end)}&limit=1000&currency=token&token=base`);
+      const rows = (((o || {}).data || {}).attributes || {}).ohlcv_list || [];
+      const candles = rows.filter(c => c[0] >= start && c[0] <= end).sort((a, b) => a[0] - b[0]);
+      if (candles.length < 3) continue;
+      let k = 0, held = 0, cash = 0, peak = -Infinity;
+      const path = [];
+      for (const c of candles){
+        while (k < p.tl.length && p.tl[k][0] <= c[0]){ held += p.tl[k][1]; cash += p.tl[k][2]; k++; }
+        if (!k) continue;
+        const v = cash + Math.max(0, held) * c[2];
+        path.push(cash + Math.max(0, held) * c[4]);
+        if (v > peak) peak = v;
+      }
+      const info = L.info(p.mint), now = info && info.priceUsd && Y.sol ? info.priceUsd / Y.sol : 0;
+      const final = p.realized + (p.hold > 0 ? p.hold * now - p.cost : 0);
+      if (peak > .05 && peak - final > Math.max(.1, peak * .4) && (!best || peak - final > best.peak - best.end)){
+        const step = Math.max(1, Math.floor(path.length / 40)), pts = path.filter((_, i) => i % step === 0);
+        pts.unshift(0); pts.push(final);
+        best = { sym: (info && info.sym) || L.short(p.mint), peak, end: final, path: pts };
+      }
+    } catch (e){ /* skip this coin */ }
+    await sleep(2100);
+  }
+  return best;
+}
+
+async function build(addr, h, step){
+  const Y = compute(addr, h.txs);
+  Y.partial = h.partial; Y.src = h.src;
+  if (!Y.trades) return Y;
+  step("Pricing your coins…");
+  Y.sol = await solPrice();
+  const closed = Y.pos.filter(p => p.inn > 0), open = Y.pos.filter(p => p.hold > 0).sort((a, b) => b.cost - a.cost).slice(0, 300);
+  const byReal = closed.slice().sort((a, b) => b.realized - a.realized);
+  const holds = Y.pos.map(p => ({ p, end: p.hold > 0 ? Date.now() / 1000 : (p.lastSell || p.last) })).sort((a, b) => (b.end - b.p.first) - (a.end - a.p.first));
+  const want = new Set([...byReal.slice(0, 5), ...byReal.slice(-5), ...open, ...Y.pos.slice().sort((a, b) => b.boughtSol - a.boughtSol).slice(0, 5)].map(p => p.mint));
+  if (holds[0]) want.add(holds[0].p.mint);
+  await L.loadPrices([...want]);
+  const symOf = m => { const i = L.info(m); return (i && i.sym) || L.short(m); };
+  const nowSol = m => { const i = L.info(m); return i && i.priceUsd ? i.priceUsd / Y.sol : 0; };
+  const pick = p => p && { sym: symOf(p.mint), in: p.inn, out: p.out, held: durText(Math.max(1, (p.lastSell || p.last) - p.first)) };
+  Y.best = byReal.length ? pick(byReal[0]) : null;
+  Y.worst = byReal.length && byReal[byReal.length - 1].realized < 0 ? pick(byReal[byReal.length - 1]) : null;
+  Y.ranks = { best: byReal.filter(p => p.realized > 0).slice(0, 5), worst: byReal.filter(p => p.realized < 0).reverse().slice(0, 5) };
+  Y.symOf = symOf;
+  Y.pnl = { in: closed.reduce((a, p) => a + p.inn, 0), out: closed.reduce((a, p) => a + p.out, 0) };
+  Y.winRate = closed.length ? Math.round(closed.filter(p => p.realized > 0).length / closed.length * 100) : null;
+  if (holds[0]){ const { p, end } = holds[0], db = durBig(Math.max(60, end - p.first)); Y.hold = { sym: symOf(p.mint), n: db.n, unit: db.unit, from: day(p.first), to: p.hold > 0 ? "Still holding" : day(end) }; }
+  Y.rugs = Y.pos.filter(p => p.boughtSol >= .02 && (p.sellSol + p.hold * nowSol(p.mint)) <= .1 * p.boughtSol).length;
+  const durs = Y.pos.filter(p => p.lastSell).map(p => p.lastSell - p.first).sort((a, b) => a - b);
+  const sc = { Sniper: 0, Flipper: 0, Holder: 0 };
+  durs.forEach(s => sc[s < 300 ? "Sniper" : s < 86400 ? "Flipper" : "Holder"]++);
+  const tot = durs.length || 1;
+  Y.scores = { Sniper: Math.round(sc.Sniper / tot * 100), Flipper: Math.round(sc.Flipper / tot * 100), Holder: Math.round(sc.Holder / tot * 100) };
+  Y.type = durs.length ? Object.entries(sc).sort((a, b) => b[1] - a[1])[0][0] : "Holder";
+  if (!durs.length) Y.scores.Holder = 100;
+  Y.median = durs.length ? durText(durs[Math.floor(durs.length / 2)]) : "still holding";
+  Y.top = Math.max(1, Math.min(90, Math.round(90 / Math.pow(1 + Y.volume / 40, .6))));
+  step("Finding your biggest round trip…");
+  Y.round = await roundTrip(Y, Y.pos.slice().sort((a, b) => b.boughtSol - a.boughtSol).filter(p => (p.lastSell || Date.now() / 1000) - p.first > 120).slice(0, 5));
+  return Y;
+}
+
+/* ---------- the wallet box ---------- */
+function progress(rows, src, total){
+  const nowS = Date.now() / 1000, oldest = rows.length ? rows.reduce((a, r) => Math.min(a, r.t || nowS), nowS) : nowS;
+  const frac = src === "quick" ? rows.length / (total || 150) : (nowS - oldest) / (nowS - T0);
+  $("pg-bar").style.width = Math.max(2, Math.min(98, frac * 100)).toFixed(1) + "%";
+  put("pg-t", `${fmt(rows.length)} transactions read`);
+  put("pg-n", src === "quick" ? "Quick mode: your latest transactions, read from Solana’s public RPC." : rows.length ? `Back to ${day(oldest)} · reading towards 1 January` : "Your 2026, from 1 January to today.");
+}
+function step(t){ put("pg-t", L.esc(t)); }
+function fail(msg){ const e = $("addr-err"); e.innerHTML = msg; e.hidden = false; }
+function looksSecret(v){ const s = v.trim(); return /^[1-9A-HJ-NP-Za-km-z]{80,90}$/.test(s) || /^\[\s*\d+(\s*,\s*\d+){30,}/.test(s) || (s.split(/\s+/).length >= 12 && /^[a-z\s]+$/.test(s)); }
+$("addr").addEventListener("input", () => {
+  if (looksSecret($("addr").value)){ $("addr").value = ""; fail("<b>That looked like a private key or a seed phrase, so it was deleted.</b> It was never sent anywhere. Paste only the public address, and never share your key with any site."); }
+});
+async function wrapWallet(addr){
+  $("addr-err").hidden = true; $("pbox").hidden = false; $("go").disabled = true;
+  $("pg-bar").style.width = "2%"; put("pg-t", "Connecting to Solana…"); put("pg-n", "Your 2026, from 1 January to today.");
+  let id = null;
+  try {
+    const p = readYear(addr, progress); id = run;
+    const h = await p;
+    step("Crunching the numbers…"); $("pg-bar").style.width = "98%";
+    const Y = await build(addr, h, step);
+    if (id !== run) return;
+    if (!Y.trades){ fail(`No swaps found for this wallet in ${YEAR}${h.src === "quick" ? " in its latest transactions" : ""}. Check the address, or try the wallet you trade from.`); return; }
+    wrap = Y; setWho(); stage.show(0); renderGrid(); renderYours();
+    try { window.history.replaceState(null, "", `?w=${addr}`); } catch (e){}
+    if (matchMedia("(max-width:760px)").matches) openViewer(0); else $("stage").scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (e){
+    if (String(e && e.message) === "cancelled") return;
+    fail("Couldn’t read this wallet right now. Solana data is busy, so give it a minute and try again.");
+  } finally {
+    if (id === null || id === run){ $("pbox").hidden = true; $("go").disabled = false; }
+  }
+}
+$("pg-x").addEventListener("click", () => { run++; $("pbox").hidden = true; $("go").disabled = false; });
+$("wrap-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const a = $("addr").value.trim();
+  if (!L.isAddr(a)){ fail(a ? "That doesn’t look like a Solana address. Paste the public address, nothing else." : "Paste a public wallet address first."); return; }
+  if (!ONLINE){ fail("This is a local preview. Wraps run on the live site."); return; }
+  wrapWallet(a);
+});
+$("again").addEventListener("click", () => { $("addr").value = ""; scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => $("addr").focus(), 400); });
+$("copy-link").addEventListener("click", () => L.copy(location.href, $("copy-link")));
+
+/* ---------- itemized result ---------- */
+let rankTab = "best";
+function renderRank(){
+  const Y = wrap, l = (Y.ranks || {})[rankTab] || [];
+  put("y-rank", l.map((p, i) => { const s = Y.symOf(p.mint), info = L.info(p.mint); return `<a class="rk act" href="${L.esc(L.coinUrl(p.mint))}" target="_blank" rel="noopener"><span class="i">${i + 1}</span>${L.av(info && info.img, s)}<span class="nm"><b>$${L.esc(String(s).toUpperCase())}</b><small>in ${solFmt(p.inn)} · out ${solFmt(p.out)} SOL</small></span><span class="v ${p.realized >= 0 ? "up" : "down"}">${sgnSol(p.realized)}</span></a>`; }).join("") || `<div class="empty"><b>${rankTab === "best" ? "No winners closed yet" : "No losers closed"}</b>Only coins you bought and sold in ${YEAR} count.</div>`);
+}
+$("y-tabs").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (!b) return; rankTab = b.dataset.t; $("y-tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderRank(); });
+function renderYours(){
+  const Y = wrap; $("yours").hidden = !!Y.demo; if (Y.demo) return;
+  const f = Y.fees, tot = f.platform + f.terminal + f.priority + f.tips;
+  put("y-cover", `${L.esc(L.short(Y.wallet))} · ${fmt(Y.txCount)} transactions read${Y.from ? `, from ${day(Y.from)} to today` : ""}${Y.partial ? (Y.src === "quick" ? ". Quick mode: only the latest transactions" : ". Busy wallet: the oldest part of the year is cut off") : ""}. Read from public on-chain data, so treat it as a close estimate.`);
+  const apps = Object.entries(Y.apps).sort((a, b) => b[1] - a[1]);
+  const line = (k, v, note) => `<div class="rl"><span>${k}</span><em>${solFmt(v)} SOL</em>${note ? `<small>${note}</small>` : ""}</div>`;
+  put("y-fees", `<div class="rh"><b>Every fee you paid in ${YEAR}</b><span class="dot">receipt</span></div>
+    ${line("Platform fees", f.platform, f.platformEst > 0 ? `Launchpad and protocol fees sent with your trades. Includes ${solFmt(f.platformEst)} SOL estimated on sells.` : "Launchpad and protocol fees sent with your trades.")}
+    ${line("Terminals and bots", f.terminal, apps.length ? apps.slice(0, 4).map(([n, v]) => `${L.esc(n)} ${solFmt(v)}`).join(" · ") : "No known terminal fee wallets found.")}
+    ${line("Priority and network fees", f.priority, Y.failed ? `${fmt(Y.failed)} failed transactions still cost ${solFmt(Y.failedFee)} SOL.` : "Every transaction you paid for, including base fees.")}
+    ${line("Tips", f.tips, "Jito and Helius Sender tips.")}
+    <div class="rl tot"><span>Total</span><em>${solFmt(tot)} SOL · $${fmt(tot * Y.sol)}</em></div>
+    <div class="rf"><span>${Y.volume > 0 ? fmt(tot / Y.volume * 100, 2) + "% of your volume" : ""}</span><span>SOL at $${fmt(Y.sol, 2)}</span></div>`);
+  renderRank();
+  const pnl = Y.pnl.out - Y.pnl.in;
+  put("y-specs", [["Trades", fmt(Y.trades)], ["Coins touched", fmt(Y.coins)], ["Volume", `${solFmt(Y.volume)} SOL`], ["Realized PnL", `<span class="${pnl >= 0 ? "up" : "down"}">${sgnSol(pnl)} SOL</span>`], ["Win rate on closed coins", Y.winRate == null ? "—" : Y.winRate + "%"], ["Rugs survived", fmt(Y.rugs)], ["Trader type", L.esc(Y.type)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
+}
+
+/* ---------- static parts ---------- */
+put("stats", [["Memecoins in 2026", "−48.4%", `market cap, 1 Jan to 24 Nov. <a href="https://kucoin.com/news/flash/memecoin-market-cap-drops-48-in-2026-as-pump-fun-hits-10m-launches" target="_blank" rel="noopener">CMC data via BestBrokers</a>`], [`Days left in ${YEAR}`, String(DAYS), "wrap it before the year closes"], ["Cards per wrap", "10", "story 9:16 and square 1:1"], ["Keys asked for", "0", "public address only, always"]].map(([k, v, s]) => `<div class="stat"><span class="label">${k}</span><b>${v}</b><small>${s}</small></div>`).join(""));
+put("token-specs", `<div><dt>Platform</dt><dd>Raydium LaunchLab</dd></div><div><dt>Contract</dt><dd>${L.CA ? L.short(L.CA) : "at launch"}</dd></div><div><dt>Fees</dt><dd>${(L.C.fees || []).map(f => f.pct + "% " + L.esc(f.label.toLowerCase().replace("$token", L.TICK))).join(" · ")}</dd></div><div><dt>Data</dt><dd>Solana via Helius · prices from DexScreener and GeckoTerminal</dd></div>`);
+const feesBox = $("fees"); if (feesBox) L.feeSplit(feesBox);
+
+/* status lamp: Live with the Helius key, Quick mode without it */
+async function checkSource(){
+  const el = document.querySelector("[data-src]"); if (!el) return;
+  const set = (t, cls) => { el.className = "dot" + (cls ? " " + cls : ""); el.textContent = t; };
+  if (!ONLINE){ srcMode = "preview"; set("Preview"); return; }
+  try { const j = await L.getJSON("/api/history?ping=1", {}, 6000); srcMode = j && j.helius ? "live" : "quick"; set(j && j.helius ? "Live · full year" : "Quick mode", j && j.helius ? "live" : ""); }
+  catch (e){ srcMode = "quick"; set("Quick mode"); }
+}
+
+L.wire();
+stage.show(0);
+renderGrid();
+checkSource().then(() => { const w = new URLSearchParams(location.search).get("w"); if (w && L.isAddr(w) && ONLINE){ $("addr").value = w; wrapWallet(w); } });
+</script>
+</body>
+</html>

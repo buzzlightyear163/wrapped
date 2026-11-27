@@ -1,0 +1,458 @@
+{
+  "_how_to_edit": "One entry per app. To add an app: copy an entry, change id/name/short/kind and paste its fee wallets (the addresses the app sends its trading fee to) into fee_wallets. programs = the app's own router program, if it has one. Save the file and push: the site reads it on every visit. domain = the app's website; its logo is loaded from there. logo_bg: light = for dark logos.",
+  "updated": "2026-11-26",
+  "active_days": 30,
+  "apps": [
+    {
+      "id": "axiom",
+      "name": "Axiom",
+      "short": "AX",
+      "kind": "Terminal",
+      "fee_wallets": [
+        "7LCZckF6XXGQ1hDY6HFXBKWAtiUgL9QY5vj1C4Bn1Qjj",
+        "4V65jvcDG9DSQioUVqVPiUcUY9v6sb6HKtMnsxSKEz5S",
+        "CeA3sPZfWWToFEBmw5n1Y93tnV66Vmp8LacLzsVprgxZ",
+        "AaG6of1gbj1pbDumvbSiTuJhRCRkkUNaWVxijSbWvTJW",
+        "7oi1L8U9MRu5zDz5syFahsiLUric47LzvJBQX6r827ws",
+        "9kPrgLggBJ69tx1czYAbp7fezuUmL337BsqQTKETUEhP",
+        "DKyUs1xXMDy8Z11zNsLnUg3dy9HZf6hYZidB6WodcaGy",
+        "4FobGn5ZWYquoJkxMzh2VUAWvV36xMgxQ3M7uG1pGGhd",
+        "76sxKrPtgoJHDJvxwFHqb3cAXWfRHFLe3VpKcLCAHSEf",
+        "H2cDR3EkJjtTKDQKk8SJS48du9mhsdzQhy8xJx5UMqQK",
+        "8m5GkL7nVy95G4YVUbs79z873oVKqg2afgKRmqxsiiRm",
+        "4kuG6NsAFJNwqEkac8GFDMMheCGKUPEbaRVHHyFHSwWz",
+        "8vFGAKdwpn4hk7kc1cBgfWZzpyW3MEMDATDzVZhddeQb",
+        "86Vh4XGLW2b6nvWbRyDs4ScgMXbuvRCHT7WbUT3RFxKG",
+        "DZfEurFKFtSbdWZsKSDTqpqsQgvXxmESpvRtXkAdgLwM",
+        "5L2QKqDn5ukJSWGyqR4RPvFvwnBabKWqAqMzH4heaQNB",
+        "DYVeNgXGLAhZdeLMMYnCw1nPnMxkBN7fJnNpHmizTrrF",
+        "Hbj6XdxX6eV4nfbYTseysibp4zZJtVRRPn2J3BhGRuK9",
+        "846ah7iBSu9ApuCyEhA5xpnjHHX7d4QJKetWLbwzmJZ8",
+        "5BqYhuD4q1YD3DMAYkc1FeTu9vqQVYYdfBAmkZjamyZg"
+      ],
+      "programs": [
+        "FLASHX8DrLbgeR8FcfNV1F5krxYcYMUdBkrP1EPBtxB9"
+      ],
+      "source": "DefiLlama fee adapter",
+      "domain": "axiom.trade"
+    },
+    {
+      "id": "photon",
+      "name": "Photon",
+      "short": "PH",
+      "kind": "Terminal",
+      "fee_wallets": [
+        "AVUCZyuT35YSuj4RH7fwiyPu82Djn2Hfg7y2ND2XcnZH"
+      ],
+      "programs": [
+        "BSfD6SHZigAfDWSjzD5Q41jw8LmKwtmjskPH9XW1mrRW"
+      ],
+      "source": "DefiLlama fee adapter, Bitquery",
+      "domain": "photon-sol.tinyastro.io"
+    },
+    {
+      "id": "gmgn",
+      "name": "GMGN",
+      "short": "GM",
+      "kind": "Terminal",
+      "fee_wallets": [
+        "BB5dnY55FXS1e1NXqZDwCzgdYJdMCj3B92PU6Q5Fb6DT",
+        "7sHXjs1j7sDJGVSMSPjD1b4v3FD6uRSvRWfhRdfv5BiA",
+        "HeZVpHj9jLwTVtMMbzQRf6mLtFPkWNSg11o68qrbUBa3",
+        "ByRRgnZenY6W2sddo1VJzX9o4sMU4gPDUkcmgrpGBxRy",
+        "DXfkEGoo6WFsdL7x6gLZ7r6Hw2S6HrtrAQVPWYx2A1s9",
+        "3t9EKmRiAUcQUYzTZpNojzeGP1KBAVEEbDNmy6wECQpK",
+        "DymeoWc5WLNiQBaoLuxrxDnDRvLgGZ1QGsEoCAM7Jsrx",
+        "dBhdrmwBkRa66XxBuAK4WZeZnsZ6bHeHCCLXa3a8bTJ",
+        "6TxjC5wJzuuZgTtnTMipwwULEbMPx5JPW3QwWkdTGnrn"
+      ],
+      "programs": [],
+      "source": "DefiLlama fee adapter",
+      "domain": "gmgn.ai"
+    },
+    {
+      "id": "bullx",
+      "name": "BullX",
+      "short": "BX",
+      "kind": "Terminal",
+      "fee_wallets": [
+        "9RYJ3qr5eU5xAooqVcbmdeusjcViL5Nkiq7Gske3tiKq",
+        "F4hJ3Ee3c5UuaorKAMfELBjYCjiiLH75haZTKqTywRP3"
+      ],
+      "programs": [],
+      "note": "Shut down in June 2026. Old keys can still sit there.",
+      "source": "DefiLlama fee adapter",
+      "domain": "bullx.io"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal (Padre)",
+      "short": "TP",
+      "kind": "Terminal",
+      "fee_wallets": [
+        "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5",
+        "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb"
+      ],
+      "programs": [],
+      "source": "Dune spellbook, DefiLlama fee adapter",
+      "domain": "padre.gg"
+    },
+    {
+      "id": "trojan",
+      "name": "Trojan",
+      "short": "TR",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "9yMwSPk9mrXSN7yDHUuZurAh1sjbJsfpUqjZ7SvVtdco",
+        "BBYXdwhqbCxVRVtnuMTTxh8biNisz3ZxsnHfr44jXytR",
+        "92Med3qeK7duC5iiYsHX38H2f2twJfRsSx93oNrza2VH",
+        "2jwHNxavSoMZMEDbT1eV9PcPt5dDcayCqM6MkgaPpmWQ",
+        "65gDv7pZQCZELsNpNYSFEBtNFpWZAbxmRFB6BGMqFkHH",
+        "BWgb8wR1FEGiu1jCDSKuHKf752W27b4iN6SvoNCiK4qp",
+        "8jgg7moFJkHyTtAv9M6RBSPMp2oXeXhuiUMKW8YbYCWn"
+      ],
+      "programs": [],
+      "note": "Bot and web terminal.",
+      "source": "Dune spellbook, DefiLlama",
+      "domain": "trojan.com"
+    },
+    {
+      "id": "bonkbot",
+      "name": "BonkBot",
+      "short": "BB",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "ZG98FUCjb8mJ824Gbs6RsgVmr1FhXb2oNiJHa2dwmPd"
+      ],
+      "programs": [],
+      "source": "Dune spellbook",
+      "domain": "bonkbot.io",
+      "logo_bg": "light"
+    },
+    {
+      "id": "bloom",
+      "name": "Bloom",
+      "short": "BL",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "7HeD6sLLqAnKVRuSfc1Ko3BSPMNKWgGTiWLKXJF31vKM"
+      ],
+      "programs": [
+        "b1oomGGqPKGD6errbyfbVMBuzSC8WtAAYo8MwNafWW1"
+      ],
+      "source": "Dune spellbook, DefiLlama",
+      "domain": "bloombot.app"
+    },
+    {
+      "id": "maestro",
+      "name": "Maestro",
+      "short": "MA",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "MaestroUL88UBnZr3wfoN7hqmNWFi3ZYCGqZoJJHE36",
+        "FRMxAnZgkW58zbYcE7Bxqsg99VWpJh6sMP5xLzAWNabN"
+      ],
+      "programs": [],
+      "source": "Dune spellbook",
+      "domain": "maestrobots.com"
+    },
+    {
+      "id": "bananagun",
+      "name": "Banana Gun",
+      "short": "BG",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "8r2hZoDfk5hDWJ1sDujAi2Qr45ZyZw5EQxAXiMZWLKh2",
+        "Cj297UauzMX64FU9dKJZRUBWszJ7tEWpVheasq4CfATV",
+        "HKMh8nV3ysSofRi23LsfVGLGQKB415QAEfZT96kCcVj4",
+        "7tQiiBdKoScWQkB1RmVuML7DBGnR31cuKPEtMM7Vy5SA",
+        "4BBNEVRgrxVKv9f7pMNE788XM1tt379X9vNjpDH2KCL7",
+        "47hEzz83VFR23rLTEeVm9A7eFzjJwjvdupPPmX3cePqF",
+        "EMbqD9Y9jLXEa3RbCR8AsEW1kVa3EiJgDLVgvKh4qNFP",
+        "Lk693UiTzQC4vobasRS1QGcYA9D6RGYLjHp1bWreQtM"
+      ],
+      "programs": [],
+      "source": "Dune spellbook",
+      "domain": "bananagun.io"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "short": "NV",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "noVaE91mUL5jTb8e9Vf6dqJdNPzJpEQ3uAdnQ8h4nVz",
+        "noVakKQGTTjpHARvecAUbVnc85AatCLm3ijDFk8JXZB"
+      ],
+      "programs": [],
+      "source": "Dune spellbook, DefiLlama"
+    },
+    {
+      "id": "telemetry",
+      "name": "Telemetry",
+      "short": "TM",
+      "kind": "Terminal",
+      "fee_wallets": [
+        "FBYmU5XbRgX2DV2i2SpPPpHpXmf6mdZS98wQChmUyMba"
+      ],
+      "programs": [],
+      "source": "DefiLlama fee adapter",
+      "domain": "telemetry.io",
+      "logo_bg": "light"
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "short": "VC",
+      "kind": "Mobile app",
+      "fee_wallets": [
+        "EvMii962PiDkygT6qHWVTDamadqhDyHu4Mco7aNfRsp8",
+        "5Arp4KGGXdobT8LxSBLRLUDYEa3rh77frgEYsvTHTYka",
+        "5W3rMZSgus2mQVb2dYA9qR8Z1YLzcu5fjBNm8P3wmoEw",
+        "GdZJRqonwzeWRneFVrniwU5PeQqJa7bB8G12qdQqhU1H",
+        "7etTJL5WnHidy4AD1JbwBo76BtPtnxAmRRbG7un6QjYX",
+        "66eUcZJT8BNQZoGiLGfv9yBts2uxWQxCy3UuBnDT5rG1",
+        "BtqgEzQDCH3JFjJ6hFRsQB7Aacg9zmV6yDR96vH5vyC5",
+        "s1gnrNn3b3zs1MCAGYzXsBn13v41HP9nq4JZZGpLESL",
+        "9ZeKZdYzVii2a22ajnXSkVrqkwkkyjWpkjT3oVyEqw46",
+        "8YihpEuQnMoRYgRPdWSPbVLXmP8Fwzzbr8YZCYY6Fmf1",
+        "9umoGVjHCM5mm4UTyjq9QstAvg2DxdhgdECBuqkjji6x"
+      ],
+      "programs": [],
+      "source": "DefiLlama fee adapter",
+      "domain": "vector.fun"
+    },
+    {
+      "id": "phantom",
+      "name": "Phantom swaps",
+      "short": "PS",
+      "kind": "Wallet app",
+      "fee_wallets": [
+        "25mYnjJ2MXHZH6NvTTdA63JvjgRVcuiaj6MRiEQNs1Dq",
+        "9yj3zvLS3fDMqi1F8zhkaWfq8TZpZWHe6cz1Sgt7djXf",
+        "8psNvWTrdNTiVRNzAgsou9kETXNJm2SXZyaKuJraVRtf",
+        "CnmA6Zb8hLrG33AT4RTzKdGv1vKwRBKQQr8iNckvv8Yg",
+        "2rQZb9xqQGwoCMDkpabbzDB9wyPTjSPj9WNhJodTaRHm",
+        "9gnLg6NtVxaASvxtADLFKZ9s8yHft1jXb1Vu6gVKvh1J",
+        "wtpXRqKLdGc7vpReogsRugv6EFCw4HBHcxm8pFcR84a",
+        "D1NJy3Qq3RKBG29EDRj28ozbGwnhmM5yBUp8PonSYUnm",
+        "DWxU1Ew5yjFebSui8xzRYPE3FwgGzp8F1iKcQFyUezJX",
+        "2xaPstY4XqJ2gUA1mpph3XmvmPZGuTuJ658AeqX3gJ6F",
+        "Dsx5h4jk8vyQjd8B9JF9cydNTz87KgPqUG2QCGH9PjCh"
+      ],
+      "programs": [],
+      "note": "Your wallet app itself. Expected, but it counts.",
+      "source": "DefiLlama fee adapter",
+      "domain": "phantom.com"
+    },
+    {
+      "id": "soltradingbot",
+      "name": "Sol Trading Bot",
+      "short": "ST",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "HEPL5rTb6n1Ax6jt9z2XMPFJcDe9bSWvWQpsK7AMcbZg",
+        "K1LRSA1DSoKBtC5DkcvnermRQ62YxogWSCZZPWQrdG5",
+        "F34kcgMgCF7mYWkwLN3WN7KrFprr2NbwxuLvXx4fbztj",
+        "96aFQc9qyqpjMfqdUeurZVYRrrwPJG2uPV6pceu4B1yb"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "mevx",
+      "name": "MevX",
+      "short": "MX",
+      "kind": "Terminal",
+      "fee_wallets": [
+        "3kxSQybWEeQZsMuNWMRJH4TxrhwoDwfv41TNMLRzFP5A",
+        "BS3CyJ9rRC4Tp8G7f86r6hGvuu3XdrVGNVpbNM9U5WRZ",
+        "4Lpvp1q69SHentfYcMBUrkgvppeEx6ovHCSYjg4UYXiq"
+      ],
+      "programs": [],
+      "source": "Dune spellbook",
+      "domain": "mevx.io"
+    },
+    {
+      "id": "magnum",
+      "name": "Magnum",
+      "short": "MG",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "CPixcsP8LEMeUoavaHG3bdkywR8s4mZXNN3mYUgbXFev",
+        "8dEe5BM7irAnHtJ6SSWwCRf7njgnyczS3jPrvJJs88U5"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "unibot",
+      "name": "Unibot",
+      "short": "UB",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "8FEE2ghpWPoxsypBLW87yyqmChjUbcZz41V7bzfiJqGF",
+        "7Yr577ubghnmUTvFgB23iPw3FWReMt18WehCz2b2c9mV"
+      ],
+      "programs": [],
+      "source": "Dune spellbook",
+      "domain": "unibot.app"
+    },
+    {
+      "id": "shuriken",
+      "name": "Shuriken",
+      "short": "SH",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "9cSuF94JWPb1HQzWMcifJzkoggwAtfjsojcUqny5XuJy"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "pepeboost",
+      "name": "Pepe Boost",
+      "short": "PB",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "G9PhF9C9H83mAjjkdJz4MDqkufiTPMJkx7TnKE1kFyCp"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "looter",
+      "name": "Looter",
+      "short": "LO",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "3Pu1V4duyLyVpAJue1kLAfr74nGjQ3JDzj3aJjnoEXuL"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "tradewiz",
+      "name": "TradeWiz",
+      "short": "TW",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "97VmzkjX9w8gMFS2RnHTSjtMEDbifGXBq9pgosFdFnM"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "autosnipe",
+      "name": "AutoSnipe",
+      "short": "AS",
+      "kind": "Terminal",
+      "fee_wallets": [
+        "CWEfC6fLi552zE2KFxhPiBAZUWdT78gMd8NGENik2zfE"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "soulsniper",
+      "name": "Soul Sniper",
+      "short": "SS",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "6MgcmcZJXfyux7rRSsvjWaG8iegQ29KLxMtWHKoCZ7fn"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "solgun",
+      "name": "Sol Gun",
+      "short": "SG",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "J3W8Bv948phnEYFCHaSF9CPxbsdRn2LFjBCUwC7Vo5AN"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "bitfoot",
+      "name": "Bitfoot",
+      "short": "BF",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "BzmpLvrhZHKoXV7CW9F1AVPnie3hNh2JK3BRdHL4Zcya"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "alphadex",
+      "name": "Alpha Dex",
+      "short": "AD",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "6qgwjhV2RQxcPffRdtQBTTEezRykQKXqhcDyv1z3r9tq"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "prophet",
+      "name": "Prophet Bots",
+      "short": "PR",
+      "kind": "Telegram bot",
+      "fee_wallets": [
+        "55vkTc7nZoUQM92AfQG7T8bkNKD4TbWeBPRg8KjyUZre",
+        "Hgckz7Sv8Q5grhLXxDFXGaJD6StPE7Yu8gz611nn1wKS"
+      ],
+      "programs": [],
+      "source": "Dune spellbook"
+    },
+    {
+      "id": "bullpen",
+      "name": "Bullpen",
+      "short": "BP",
+      "kind": "Terminal",
+      "fee_wallets": [],
+      "programs": [],
+      "note": "Fee wallet not confirmed yet. Add it here when it is.",
+      "source": "—",
+      "domain": "bullpen.fi"
+    }
+  ],
+  "_base_programs": "Solana system programs, DEXes, launchpads and aggregators. A trade that only uses these and pays no app fee counts as a direct trade, not an app.",
+  "base_programs": [
+    "11111111111111111111111111111111",
+    "ComputeBudget111111111111111111111111111111",
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+    "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+    "Memo1UhkJRfHyvLMcVucJwxXeuD728EqVDDwQDxFMNo",
+    "AddressLookupTab1e1111111111111111111111111",
+    "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
+    "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+    "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+    "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+    "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+    "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+    "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+    "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+    "routeUGWgWzqBWFcrCfv8tritsqukccJPu3q5GPP3xS",
+    "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+    "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB",
+    "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+    "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+    "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+    "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+    "jupoNjAxXgZ4rjzxzPMP4oxduvQsQtZzyknqvzYNrNu",
+    "MoonCVVNZFSYkqNXP6bxHLPL6QQJiMagDL3qcqUQTrG",
+    "boop8hVGQGqehUK2iVEMEnMrL5RbjywRzHKBmBE7ry4",
+    "6m2CDdhRgxpH4WjvdzxAYbGxwdGUz5MziiL5jek2kBma",
+    "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+    "SoLFiHG9TfgtdUXUjWAxi3LtvYuFyDLVhBWxdMZxyCe",
+    "ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY",
+    "obriQD1zbpyLz95G5n7nJe6a4DPjpFwa5XYPoNm113y"
+  ]
+}
