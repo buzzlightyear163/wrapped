@@ -1,7 +1,7 @@
 Kategori: Checker / wallet-recap (verktyg för traders)
 Tagline: Your year in the trenches.
-Plattform: Raydium LaunchLab
-CA: (vid launch)   Domän: (ej vald)   X: (ej vald)
+Plattform: pump.fun
+CA: CE58jsZqtMFpyWrKHSgyYsULeSo1U6D5yzKBF19qpump   Domän: (ej vald)   X: https://x.com/TrenchsWrapped
 Stil: labkit · feed (checker) · eget tema "paper" (krämvit, svart, ultramarin #2B36F0) · eget typsnitts-set (Unbounded / Hanken Grotesk / Spline Sans Mono)
 
 WRAPPED: klistra in en publik Solana-adress och få ditt 2026 i trencherna som tio story-kort, i 9:16 och 1:1. Sajten ber ALDRIG om privat nyckel, seed phrase eller wallet-anslutning. Klistrar man in något som ser ut som en privat nyckel eller seed phrase raderas det direkt och skickas ingenstans.
@@ -18,7 +18,7 @@ Riktigt (fungerar live):
 Larp (märkt "just for fun" på kortet): "Top X% of trenchers".
 
 ## Fyll i vid launch   (CONFIG överst i index.html: ca, x, buy, domain)
-- ca: token-CA. x: länk till X-kontot. domain: visas på korten och i delningstexten. buy: lämnas tom.
+- ca och x är ifyllda. domain: visas på korten och i delningstexten när den är vald. buy: lämnas tom (köpknappen går till pump.fun).
 - HELIUS_API_KEY: gratis Helius-nyckel (dashboard.helius.dev) som Environment Variable i Vercel-projektet, sedan redeploy. Utan den kör sajten quick mode.
 
 ## Kolla efter deploy  (lampan, coins laddar, typsnitt, og-bild på X)

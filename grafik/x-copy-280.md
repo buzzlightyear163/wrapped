@@ -8,10 +8,7 @@
 - DEBRIEF ($DEBRIEF) – Your year, reported back.
 
 ## Handle
-- @trenchwrapped
-- @wrappedsol
-- @getwrapped
-- @wrapped2026
+- @TrenchsWrapped (valt), visningsnamn Trench Wrapped
 
 ## Domän
 - trenchwrapped.com
@@ -20,7 +17,7 @@
 - getwrapped.xyz
 - wrapped26.fun
 
-Visningsnamn: WRAPPED
+Plattform: pump.fun. CA: CE58jsZqtMFpyWrKHSgyYsULeSo1U6D5yzKBF19qpump
 
 ## Kärnmening
 $WRAPPED turns any Solana wallet's 2026 into story cards: PnL, every fee, best and worst trade.
@@ -52,7 +49,7 @@ Bifoga: launchvideon (eller launch.png).
 
 Svar 1 – CA (70/280):
 ```text
-CA: [CA]
+CA: CE58jsZqtMFpyWrKHSgyYsULeSo1U6D5yzKBF19qpump
 
 This is the only CA.
 ```
@@ -77,7 +74,7 @@ Your 2026 in the trenches, in 10 cards.
 
 Paste a wallet, get the receipts: PnL, fees, best and worst trade.
 
-CA: [CA]
+CA: CE58jsZqtMFpyWrKHSgyYsULeSo1U6D5yzKBF19qpump
 [länk]
 ```
 2. Dag 1–2 – Fees-kortet (222/280), bifoga Fees-kortet från din egen wrap:

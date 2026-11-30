@@ -57,7 +57,7 @@ ART = r"""
   ln.innerHTML = `<div style="position:absolute;left:96px;top:90px;display:flex;align-items:center;gap:14px">${BRAND}<div class="wm" style="font-size:30px">WRAPPED</div></div>
     <div class="hl" style="position:absolute;left:96px;top:232px;width:860px;font-size:94px">Your year in<br><em>the trenches.</em></div>
     <div style="position:absolute;left:98px;top:490px;width:660px;font-size:26px;line-height:1.45;color:var(--ink-2)">Paste any Solana wallet. Get your 2026 as ten story cards: PnL, fees, best and worst trade, rugs survived.</div>
-    <div class="live" style="position:absolute;left:98px;bottom:92px;font-size:20px">Live · $WRAPPED on Raydium LaunchLab</div>`;
+    <div class="live" style="position:absolute;left:98px;bottom:92px;font-size:20px">Live · $WRAPPED on pump.fun</div>`;
   stack(ln, 3, 1050, 96, 400);
 
   /* og: link preview */

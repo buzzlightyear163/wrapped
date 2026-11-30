@@ -110,7 +110,7 @@ SETUP = r"""
     v.innerHTML = `<div class="L wm" id="w" style="left:0;right:0;top:170px;justify-content:center;font-size:46px">${BRAND(72)}WRAPPED</div>
       <div class="L hl" id="h" style="left:0;right:0;top:300px;text-align:center;font-size:128px">Your year in<br><em>the trenches.</em></div>
       <div class="L" id="sub" style="left:0;right:0;top:620px;text-align:center;font-size:36px;color:var(--ink-2)">Paste any Solana wallet. Get your 2026 as story cards.</div>
-      <div class="L" id="lv" style="left:0;right:0;top:740px;text-align:center"><span class="live" style="font-size:28px">Live · $WRAPPED on Raydium LaunchLab</span></div>`;
+      <div class="L" id="lv" style="left:0;right:0;top:740px;text-align:center"><span class="live" style="font-size:28px">Live · $WRAPPED on pump.fun</span></div>`;
     return t => {
       set($("w"), seg(t, 0, .4), 20 * (1 - seg(t, 0, .4)));
       set($("h"), seg(t, .15, .6), 30 * (1 - seg(t, .15, .6)));
@@ -133,6 +133,7 @@ def main():
             pg.goto("http://localhost:8768/index.html"); pg.wait_for_timeout(1200)
             pg.evaluate(SETUP)
             for name, dur in SCENES:
+                if only and only[0] != "frames" and name not in only: continue
                 pg.evaluate(f"() => {{ window.R = SC.{name}(); }}")
                 if only and only[0] == "frames":
                     for t in ([1.6, 2.5] if name == "s1" else [2.6, 3.5] if name == "s2" else [0.5, 3.4, 4.3] if name == "s3" else [2.5]):
@@ -151,7 +152,7 @@ def main():
             b.close()
     finally:
         srv.terminate()
-    if only: return
+    if only and only[0] == "frames": return
     lst = os.path.join(HERE, "parts", "list.txt")
     open(lst, "w").write("".join(f"file '{n}.mp4'\n" for n, _ in SCENES))
     out = os.path.join(HERE, "wrapped-launch.mp4")

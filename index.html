@@ -538,7 +538,7 @@ button.chip:hover{border-color:var(--line-2);color:var(--ink)}
   </section>
 
   <section class="sec" id="token">
-    <div class="head"><div><h2 data-ticker>$TICKER</h2><p>The coin behind the wraps, on Raydium LaunchLab. Creator fees buy it back and keep the data running through year-end and beyond.</p></div></div>
+    <div class="head"><div><h2 data-ticker>$TICKER</h2><p>The coin behind the wraps, on pump.fun. Creator fees buy it back and keep the data running through year-end and beyond.</p></div></div>
     <dl class="card specs" id="token-specs"></dl>
   </section>
 <!-- /fold -->
@@ -571,9 +571,9 @@ button.chip:hover{border-color:var(--line-2);color:var(--ink)}
 /* ===== Fill in at launch ===== */
 const CONFIG = {
   name: "WRAPPED", ticker: "WRAPPED",
-  ca: "",            // token CA. Empty = "CA posted here and on X at launch"
-  buy: "",           // optional buy link. Empty = LaunchLab page for the CA
-  x: "",             // X profile link
+  ca: "CE58jsZqtMFpyWrKHSgyYsULeSo1U6D5yzKBF19qpump",   // token CA
+  buy: "",           // optional buy link. Empty = pump.fun page for the CA
+  x: "https://x.com/TrenchsWrapped",                   // X profile link
   domain: "",        // shown on the cards and in share text, e.g. "wrapped.fun"
   rpc: "https://solana-rpc.publicnode.com",   // public Solana RPC for quick mode (works from browsers)
   platformId: "",
@@ -1273,7 +1273,7 @@ function renderYours(){
 
 /* ---------- static parts ---------- */
 put("stats", [["Memecoins in 2026", "−48.4%", `market cap, 1 Jan to 24 Nov. <a href="https://kucoin.com/news/flash/memecoin-market-cap-drops-48-in-2026-as-pump-fun-hits-10m-launches" target="_blank" rel="noopener">CMC data via BestBrokers</a>`], [`Days left in ${YEAR}`, String(DAYS), "wrap it before the year closes"], ["Cards per wrap", "10", "story 9:16 and square 1:1"], ["Keys asked for", "0", "public address only, always"]].map(([k, v, s]) => `<div class="stat"><span class="label">${k}</span><b>${v}</b><small>${s}</small></div>`).join(""));
-put("token-specs", `<div><dt>Platform</dt><dd>Raydium LaunchLab</dd></div><div><dt>Contract</dt><dd>${L.CA ? L.short(L.CA) : "at launch"}</dd></div><div><dt>Fees</dt><dd>${(L.C.fees || []).map(f => f.pct + "% " + L.esc(f.label.toLowerCase().replace("$token", L.TICK))).join(" · ")}</dd></div><div><dt>Data</dt><dd>Solana via Helius · prices from DexScreener and GeckoTerminal</dd></div>`);
+put("token-specs", `<div><dt>Platform</dt><dd>pump.fun</dd></div><div><dt>Contract</dt><dd>${L.CA ? L.short(L.CA) : "at launch"}</dd></div><div><dt>Fees</dt><dd>${(L.C.fees || []).map(f => f.pct + "% " + L.esc(f.label.toLowerCase().replace("$token", L.TICK))).join(" · ")}</dd></div><div><dt>Data</dt><dd>Solana via Helius · prices from DexScreener and GeckoTerminal</dd></div>`);
 const feesBox = $("fees"); if (feesBox) L.feeSplit(feesBox);
 
 /* status lamp: Live with the Helius key, Quick mode without it */
